@@ -1,242 +1,226 @@
-{\rtf1\ansi\ansicpg1252\cocoartf2822
-\cocoatextscaling0\cocoaplatform0{\fonttbl\f0\fnil\fcharset0 Menlo-Regular;}
-{\colortbl;\red255\green255\blue255;\red70\green137\blue204;\red23\green24\blue24;\red140\green211\blue254;
-\red202\green202\blue202;\red109\green109\blue109;\red194\green126\blue101;\red212\green212\blue212;\red113\green192\blue131;
-\red167\green197\blue152;\red183\green111\blue247;\red109\green115\blue120;\red246\green124\blue48;\red54\green192\blue160;
-}
-{\*\expandedcolortbl;;\cssrgb\c33725\c61176\c83922;\cssrgb\c11765\c12157\c12549;\cssrgb\c61176\c86275\c99608;
-\cssrgb\c83137\c83137\c83137;\cssrgb\c50196\c50196\c50196;\cssrgb\c80784\c56863\c47059;\cssrgb\c86275\c86275\c86275;\cssrgb\c50588\c78824\c58431;
-\cssrgb\c70980\c80784\c65882;\cssrgb\c77255\c54118\c97647;\cssrgb\c50196\c52549\c54510;\cssrgb\c98039\c56471\c24314;\cssrgb\c23922\c78824\c69020;
-}
-\margl1440\margr1440\vieww11520\viewh8400\viewkind0
-\deftab720
-\pard\pardeftab720\partightenfactor0
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tarsus Strategy: Executive Briefing</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<style>
+:root { --teal-700: #0f766e; --amber-600: #d97706; --stone-100: #f5f5f4; --stone-800: #292524; }
+body { background-color: #fafaf9; color: var(--stone-800); font-family: 'Inter', system-ui, -apple-system, sans-serif; }
+.chart-container { position: relative; width: 100%; max-width: 800px; margin: auto; height: 350px; }
+.tab-active { border-bottom: 3px solid var(--teal-700); color: var(--teal-700); font-weight: 700; }
+.card-hover { transition: all 0.2s ease; cursor: pointer; border: 1px solid #e7e5e4; }
+.card-hover:hover { transform: translateY(-3px); box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1); border-color: var(--teal-700); }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+.animate-view { animation: fadeIn 0.4s ease-out forwards; }
+</style>
+</head>
+<body class="min-h-screen flex flex-col">
 
-\f0\fs28 \cf2 \cb3 \expnd0\expndtw0\kerning0
-\outl0\strokewidth0 \strokec2 <!DOCTYPE\cf4 \strokec4  html\cf2 \strokec2 >\cf5 \cb1 \strokec5 \
-\cf6 \cb3 \strokec6 <\cf2 \strokec2 html\cf5 \strokec5  \cf4 \strokec4 lang\cf6 \strokec6 =\cf7 \strokec7 "en"\cf6 \strokec6 >\cf5 \cb1 \strokec5 \
-\cf6 \cb3 \strokec6 <\cf2 \strokec2 head\cf6 \strokec6 >\cf5 \cb1 \strokec5 \
-\cf6 \cb3 \strokec6 <\cf2 \strokec2 meta\cf5 \strokec5  \cf4 \strokec4 charset\cf6 \strokec6 =\cf7 \strokec7 "UTF-8"\cf6 \strokec6 >\cf5 \cb1 \strokec5 \
-\cf6 \cb3 \strokec6 <\cf2 \strokec2 meta\cf5 \strokec5  \cf4 \strokec4 name\cf6 \strokec6 =\cf7 \strokec7 "viewport"\cf5 \strokec5  \cf4 \strokec4 content\cf6 \strokec6 =\cf7 \strokec7 "width=device-width, initial-scale=1.0"\cf6 \strokec6 >\cf5 \cb1 \strokec5 \
-\cf6 \cb3 \strokec6 <\cf2 \strokec2 title\cf6 \strokec6 >\cf5 \strokec5 Tarsus Strategy: Executive Briefing\cf6 \strokec6 </\cf2 \strokec2 title\cf6 \strokec6 >\cf5 \cb1 \strokec5 \
-\cf6 \cb3 \strokec6 <\cf2 \strokec2 script\cf5 \strokec5  \cf4 \strokec4 src\cf6 \strokec6 =\cf7 \strokec7 "https://cdn.tailwindcss.com"\cf6 \strokec6 ></\cf2 \strokec2 script\cf6 \strokec6 >\cf5 \cb1 \strokec5 \
-\cf6 \cb3 \strokec6 <\cf2 \strokec2 script\cf5 \strokec5  \cf4 \strokec4 src\cf6 \strokec6 =\cf7 \strokec7 "https://cdn.jsdelivr.net/npm/chart.js"\cf6 \strokec6 ></\cf2 \strokec2 script\cf6 \strokec6 >\cf5 \cb1 \strokec5 \
-\cf6 \cb3 \strokec6 <\cf2 \strokec2 style\cf6 \strokec6 >\cf5 \cb1 \strokec5 \
-\cf2 \cb3 \strokec2 :root\cf5 \strokec5  \cf8 \strokec8 \{\cf5 \strokec5  \cf4 \strokec4 --teal-700:\cf5 \strokec5  #0f766e\cf8 \strokec8 ;\cf5 \strokec5  \cf4 \strokec4 --amber-600:\cf5 \strokec5  #d97706\cf8 \strokec8 ;\cf5 \strokec5  \cf4 \strokec4 --stone-100:\cf5 \strokec5  #f5f5f4\cf8 \strokec8 ;\cf5 \strokec5  \cf4 \strokec4 --stone-800:\cf5 \strokec5  #292524\cf8 \strokec8 ;\cf5 \strokec5  \cf8 \strokec8 \}\cf5 \cb1 \strokec5 \
-\cf2 \cb3 \strokec2 body\cf5 \strokec5  \cf8 \strokec8 \{\cf5 \strokec5  \cf4 \strokec4 background-color:\cf5 \strokec5  #fafaf9\cf8 \strokec8 ;\cf5 \strokec5  \cf4 \strokec4 color:\cf5 \strokec5  \cf7 \strokec7 var(--stone-800)\cf8 \strokec8 ;\cf5 \strokec5  \cf4 \strokec4 font-family:\cf5 \strokec5  \cf9 \strokec9 'Inter'\cf8 \strokec8 ,\cf5 \strokec5  \cf7 \strokec7 system-ui\cf8 \strokec8 ,\cf5 \strokec5  \cf7 \strokec7 -apple-system\cf8 \strokec8 ,\cf5 \strokec5  \cf7 \strokec7 sans-serif\cf8 \strokec8 ;\cf5 \strokec5  \cf8 \strokec8 \}\cf5 \cb1 \strokec5 \
-\cf2 \cb3 \strokec2 .chart-container\cf5 \strokec5  \cf8 \strokec8 \{\cf5 \strokec5  \cf4 \strokec4 position:\cf5 \strokec5  \cf7 \strokec7 relative\cf8 \strokec8 ;\cf5 \strokec5  \cf4 \strokec4 width:\cf5 \strokec5  \cf10 \strokec10 100%\cf8 \strokec8 ;\cf5 \strokec5  \cf4 \strokec4 max-width:\cf5 \strokec5  \cf10 \strokec10 800px\cf8 \strokec8 ;\cf5 \strokec5  \cf4 \strokec4 margin:\cf5 \strokec5  \cf7 \strokec7 auto\cf8 \strokec8 ;\cf5 \strokec5  \cf4 \strokec4 height:\cf5 \strokec5  \cf10 \strokec10 350px\cf8 \strokec8 ;\cf5 \strokec5  \cf8 \strokec8 \}\cf5 \cb1 \strokec5 \
-\cf2 \cb3 \strokec2 .tab-active\cf5 \strokec5  \cf8 \strokec8 \{\cf5 \strokec5  \cf4 \strokec4 border-bottom:\cf5 \strokec5  \cf10 \strokec10 3px\cf5 \strokec5  \cf7 \strokec7 solid\cf5 \strokec5  \cf7 \strokec7 var(--teal-700)\cf8 \strokec8 ;\cf5 \strokec5  \cf4 \strokec4 color:\cf5 \strokec5  \cf7 \strokec7 var(--teal-700)\cf8 \strokec8 ;\cf5 \strokec5  \cf4 \strokec4 font-weight:\cf5 \strokec5  \cf10 \strokec10 700\cf8 \strokec8 ;\cf5 \strokec5  \cf8 \strokec8 \}\cf5 \cb1 \strokec5 \
-\cf2 \cb3 \strokec2 .card-hover\cf5 \strokec5  \cf8 \strokec8 \{\cf5 \strokec5  \cf4 \strokec4 transition:\cf5 \strokec5  \cf7 \strokec7 all\cf5 \strokec5  \cf10 \strokec10 0.2s\cf5 \strokec5  \cf7 \strokec7 ease\cf8 \strokec8 ;\cf5 \strokec5  \cf4 \strokec4 cursor:\cf5 \strokec5  \cf7 \strokec7 pointer\cf8 \strokec8 ;\cf5 \strokec5  \cf4 \strokec4 border:\cf5 \strokec5  \cf10 \strokec10 1px\cf5 \strokec5  \cf7 \strokec7 solid\cf5 \strokec5  #e7e5e4\cf8 \strokec8 ;\cf5 \strokec5  \cf8 \strokec8 \}\cf5 \cb1 \strokec5 \
-\cf2 \cb3 \strokec2 .card-hover:hover\cf5 \strokec5  \cf8 \strokec8 \{\cf5 \strokec5  \cf4 \strokec4 transform:\cf5 \strokec5  \cf7 \strokec7 translateY(\cf10 \strokec10 -3px\cf7 \strokec7 )\cf8 \strokec8 ;\cf5 \strokec5  \cf4 \strokec4 box-shadow:\cf5 \strokec5  \cf10 \strokec10 0\cf5 \strokec5  \cf10 \strokec10 10px\cf5 \strokec5  \cf10 \strokec10 15px\cf5 \strokec5  \cf10 \strokec10 -3px\cf5 \strokec5  \cf7 \strokec7 rgba(\cf10 \strokec10 0\cf8 \strokec8 ,\cf10 \strokec10 0\cf8 \strokec8 ,\cf10 \strokec10 0\cf8 \strokec8 ,\cf10 \strokec10 0.1\cf7 \strokec7 )\cf8 \strokec8 ;\cf5 \strokec5  \cf4 \strokec4 border-color:\cf5 \strokec5  \cf7 \strokec7 var(--teal-700)\cf8 \strokec8 ;\cf5 \strokec5  \cf8 \strokec8 \}\cf5 \cb1 \strokec5 \
-\cf11 \cb3 \strokec11 @keyframes\cf5 \strokec5  \cf7 \strokec7 fadeIn\cf5 \strokec5  \cf8 \strokec8 \{\cf5 \strokec5  \cf7 \strokec7 from\cf5 \strokec5  \cf8 \strokec8 \{\cf5 \strokec5  \cf4 \strokec4 opacity:\cf5 \strokec5  \cf10 \strokec10 0\cf8 \strokec8 ;\cf5 \strokec5  \cf4 \strokec4 transform:\cf5 \strokec5  \cf7 \strokec7 translateY(\cf10 \strokec10 10px\cf7 \strokec7 )\cf8 \strokec8 ;\cf5 \strokec5  \cf8 \strokec8 \}\cf5 \strokec5  \cf7 \strokec7 to\cf5 \strokec5  \cf8 \strokec8 \{\cf5 \strokec5  \cf4 \strokec4 opacity:\cf5 \strokec5  \cf10 \strokec10 1\cf8 \strokec8 ;\cf5 \strokec5  \cf4 \strokec4 transform:\cf5 \strokec5  \cf7 \strokec7 translateY(\cf10 \strokec10 0\cf7 \strokec7 )\cf8 \strokec8 ;\cf5 \strokec5  \cf8 \strokec8 \}\cf5 \strokec5  \cf8 \strokec8 \}\cf5 \cb1 \strokec5 \
-\cf2 \cb3 \strokec2 .animate-view\cf5 \strokec5  \cf8 \strokec8 \{\cf5 \strokec5  \cf4 \strokec4 animation:\cf5 \strokec5  \cf7 \strokec7 fadeIn\cf5 \strokec5  \cf10 \strokec10 0.4s\cf5 \strokec5  \cf7 \strokec7 ease-out\cf5 \strokec5  \cf7 \strokec7 forwards\cf8 \strokec8 ;\cf5 \strokec5  \cf8 \strokec8 \}\cf5 \cb1 \strokec5 \
-\cf6 \cb3 \strokec6 </\cf2 \strokec2 style\cf6 \strokec6 >\cf5 \cb1 \strokec5 \
-\cf6 \cb3 \strokec6 </\cf2 \strokec2 head\cf6 \strokec6 >\cf5 \cb1 \strokec5 \
-\cf6 \cb3 \strokec6 <\cf2 \strokec2 body\cf5 \strokec5  \cf4 \strokec4 class\cf6 \strokec6 =\cf7 \strokec7 "min-h-screen flex flex-col"\cf6 \strokec6 >\cf5 \cb1 \strokec5 \
-\
-\cf12 \cb3 \strokec12 <!-- Chosen Palette: Professional Warm Neutrals (Stone) with Deep Teal and Amber accents -->\cf5 \cb1 \strokec5 \
-\cf12 \cb3 \strokec12 <!-- Application Structure Plan: A high-impact executive dashboard. It uses a "Pillar" navigation system (Basics, Threats, Near-Term, Long-Term) to make dense strategy data digestible. The user flow is designed to answer "Where are we?", "What blocks us?", and "How do we win?". -->\cf5 \cb1 \strokec5 \
-\cf12 \cb3 \strokec12 <!-- Visualization & Content Choices: \cf5 \cb1 \strokec5 \
-\cf12 \cb3 \strokec12      1. Market Share -> Doughnut (Chart.js) -> Shows untapped potential.\cf5 \cb1 \strokec5 \
-\cf12 \cb3 \strokec12      2. Competitive Moat -> Radar (Chart.js) -> Visualizes product superiority vs. clinical inertia.\cf5 \cb1 \strokec5 \
-\cf12 \cb3 \strokec12      3. Payer Access -> Bar (Chart.js) -> Tracks the 18-month commercial ramp.\cf5 \cb1 \strokec5 \
-\cf12 \cb3 \strokec12      4. Pipeline -> Interactive Grid (HTML/JS) -> Explains lifecycle expansion.\cf5 \cb1 \strokec5 \
-\cf12 \cb3 \strokec12      NO SVG or Mermaid used. -->\cf5 \cb1 \strokec5 \
-\cf12 \cb3 \strokec12 <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->\cf5 \cb1 \strokec5 \
-\
-\cf6 \cb3 \strokec6 <\cf2 \strokec2 header\cf5 \strokec5  \cf4 \strokec4 class\cf6 \strokec6 =\cf7 \strokec7 "bg-white border-b border-stone-200 sticky top-0 z-50"\cf6 \strokec6 >\cf5 \cb1 \strokec5 \
-\cb3     \cf6 \strokec6 <\cf2 \strokec2 div\cf5 \strokec5  \cf4 \strokec4 class\cf6 \strokec6 =\cf7 \strokec7 "max-w-6xl mx-auto px-6 py-4 flex flex-col md:flex-row md:items-center justify-between"\cf6 \strokec6 >\cf5 \cb1 \strokec5 \
-\cb3         \cf6 \strokec6 <\cf2 \strokec2 div\cf6 \strokec6 >\cf5 \cb1 \strokec5 \
-\cb3             \cf6 \strokec6 <\cf2 \strokec2 h1\cf5 \strokec5  \cf4 \strokec4 class\cf6 \strokec6 =\cf7 \strokec7 "text-2xl font-black text-stone-900 tracking-tight"\cf6 \strokec6 >\cf5 \strokec5 TARSUS \cf6 \strokec6 <\cf2 \strokec2 span\cf5 \strokec5  \cf4 \strokec4 class\cf6 \strokec6 =\cf7 \strokec7 "text-teal-700"\cf6 \strokec6 >\cf5 \strokec5 STRATEGY\cf6 \strokec6 </\cf2 \strokec2 span\cf6 \strokec6 ></\cf2 \strokec2 h1\cf6 \strokec6 >\cf5 \cb1 \strokec5 \
-\cb3             \cf6 \strokec6 <\cf2 \strokec2 p\cf5 \strokec5  \cf4 \strokec4 class\cf6 \strokec6 =\cf7 \strokec7 "text-stone-500 text-xs font-bold uppercase tracking-widest"\cf6 \strokec6 >\cf5 \strokec5 Confidential Executive Briefing\cf6 \strokec6 </\cf2 \strokec2 p\cf6 \strokec6 >\cf5 \cb1 \strokec5 \
-\cb3         \cf6 \strokec6 </\cf2 \strokec2 div\cf6 \strokec6 >\cf5 \cb1 \strokec5 \
-\cb3         \cf6 \strokec6 <\cf2 \strokec2 nav\cf5 \strokec5  \cf4 \strokec4 class\cf6 \strokec6 =\cf7 \strokec7 "flex space-x-6 mt-4 md:mt-0 overflow-x-auto pb-2 md:pb-0"\cf6 \strokec6 >\cf5 \cb1 \strokec5 \
-\cb3             \cf6 \strokec6 <\cf2 \strokec2 button\cf5 \strokec5  \cf4 \strokec4 onclick\cf6 \strokec6 =\cf7 \strokec7 "navTo('basics')"\cf5 \strokec5  \cf4 \strokec4 id\cf6 \strokec6 =\cf7 \strokec7 "btn-basics"\cf5 \strokec5  \cf4 \strokec4 class\cf6 \strokec6 =\cf7 \strokec7 "tab-btn tab-active text-sm uppercase tracking-tighter px-1"\cf6 \strokec6 >\cf5 \strokec5 Market\cf6 \strokec6 </\cf2 \strokec2 button\cf6 \strokec6 >\cf5 \cb1 \strokec5 \
-\cb3             \cf6 \strokec6 <\cf2 \strokec2 button\cf5 \strokec5  \cf4 \strokec4 onclick\cf6 \strokec6 =\cf7 \strokec7 "navTo('threats')"\cf5 \strokec5  \cf4 \strokec4 id\cf6 \strokec6 =\cf7 \strokec7 "btn-threats"\cf5 \strokec5  \cf4 \strokec4 class\cf6 \strokec6 =\cf7 \strokec7 "tab-btn text-sm uppercase tracking-tighter px-1"\cf6 \strokec6 >\cf5 \strokec5 Threats\cf6 \strokec6 </\cf2 \strokec2 button\cf6 \strokec6 >\cf5 \cb1 \strokec5 \
-\cb3             \cf6 \strokec6 <\cf2 \strokec2 button\cf5 \strokec5  \cf4 \strokec4 onclick\cf6 \strokec6 =\cf7 \strokec7 "navTo('nearterm')"\cf5 \strokec5  \cf4 \strokec4 id\cf6 \strokec6 =\cf7 \strokec7 "btn-nearterm"\cf5 \strokec5  \cf4 \strokec4 class\cf6 \strokec6 =\cf7 \strokec7 "tab-btn text-sm uppercase tracking-tighter px-1"\cf6 \strokec6 >\cf5 \strokec5 Growth (12-18m)\cf6 \strokec6 </\cf2 \strokec2 button\cf6 \strokec6 >\cf5 \cb1 \strokec5 \
-\cb3             \cf6 \strokec6 <\cf2 \strokec2 button\cf5 \strokec5  \cf4 \strokec4 onclick\cf6 \strokec6 =\cf7 \strokec7 "navTo('longterm')"\cf5 \strokec5  \cf4 \strokec4 id\cf6 \strokec6 =\cf7 \strokec7 "btn-longterm"\cf5 \strokec5  \cf4 \strokec4 class\cf6 \strokec6 =\cf7 \strokec7 "tab-btn text-sm uppercase tracking-tighter px-1"\cf6 \strokec6 >\cf5 \strokec5 Pipeline (2y+)\cf6 \strokec6 </\cf2 \strokec2 button\cf6 \strokec6 >\cf5 \cb1 \strokec5 \
-\cb3         \cf6 \strokec6 </\cf2 \strokec2 nav\cf6 \strokec6 >\cf5 \cb1 \strokec5 \
-\cb3     \cf6 \strokec6 </\cf2 \strokec2 div\cf6 \strokec6 >\cf5 \cb1 \strokec5 \
-\cf6 \cb3 \strokec6 </\cf2 \strokec2 header\cf6 \strokec6 >\cf5 \cb1 \strokec5 \
-\
-\cf6 \cb3 \strokec6 <\cf2 \strokec2 main\cf5 \strokec5  \cf4 \strokec4 class\cf6 \strokec6 =\cf7 \strokec7 "flex-grow max-w-6xl mx-auto w-full p-6"\cf6 \strokec6 >\cf5 \cb1 \strokec5 \
-\
-\cb3     \cf6 \strokec6 <\cf2 \strokec2 section\cf5 \strokec5  \cf4 \strokec4 id\cf6 \strokec6 =\cf7 \strokec7 "sec-basics"\cf5 \strokec5  \cf4 \strokec4 class\cf6 \strokec6 =\cf7 \strokec7 "content-view animate-view"\cf6 \strokec6 >\cf5 \cb1 \strokec5 \
-\cb3         \cf6 \strokec6 <\cf2 \strokec2 div\cf5 \strokec5  \cf4 \strokec4 class\cf6 \strokec6 =\cf7 \strokec7 "grid grid-cols-1 lg:grid-cols-3 gap-8"\cf6 \strokec6 >\cf5 \cb1 \strokec5 \
-\cb3             \cf6 \strokec6 <\cf2 \strokec2 div\cf5 \strokec5  \cf4 \strokec4 class\cf6 \strokec6 =\cf7 \strokec7 "lg:col-span-1 space-y-6"\cf6 \strokec6 >\cf5 \cb1 \strokec5 \
-\cb3                 \cf6 \strokec6 <\cf2 \strokec2 div\cf5 \strokec5  \cf4 \strokec4 class\cf6 \strokec6 =\cf7 \strokec7 "bg-teal-700 text-white p-8 rounded-2xl shadow-xl"\cf6 \strokec6 >\cf5 \cb1 \strokec5 \
-\cb3                     \cf6 \strokec6 <\cf2 \strokec2 h2\cf5 \strokec5  \cf4 \strokec4 class\cf6 \strokec6 =\cf7 \strokec7 "text-lg font-bold opacity-80 uppercase mb-2"\cf6 \strokec6 >\cf5 \strokec5 The core opportunity\cf6 \strokec6 </\cf2 \strokec2 h2\cf6 \strokec6 >\cf5 \cb1 \strokec5 \
-\cb3                     \cf6 \strokec6 <\cf2 \strokec2 p\cf5 \strokec5  \cf4 \strokec4 class\cf6 \strokec6 =\cf7 \strokec7 "text-3xl font-black leading-tight"\cf6 \strokec6 >\cf5 \strokec5 Converting clinical inertia into a $1B+ category.\cf6 \strokec6 </\cf2 \strokec2 p\cf6 \strokec6 >\cf5 \cb1 \strokec5 \
-\cb3                     \cf6 \strokec6 <\cf2 \strokec2 p\cf5 \strokec5  \cf4 \strokec4 class\cf6 \strokec6 =\cf7 \strokec7 "mt-4 text-teal-100 text-sm leading-relaxed"\cf6 \strokec6 >\cf5 \strokec5 Tarsus owns a first-mover monopoly in Demodex Blepharitis (DB). Strategy hinges on shifting 25M patients from "baby shampoo" to XDEMVY.\cf6 \strokec6 </\cf2 \strokec2 p\cf6 \strokec6 >\cf5 \cb1 \strokec5 \
-\cb3                 \cf6 \strokec6 </\cf2 \strokec2 div\cf6 \strokec6 >\cf5 \cb1 \strokec5 \
-\cb3                 \cf6 \strokec6 <\cf2 \strokec2 div\cf5 \strokec5  \cf4 \strokec4 class\cf6 \strokec6 =\cf7 \strokec7 "bg-white p-6 rounded-2xl border border-stone-200"\cf6 \strokec6 >\cf5 \cb1 \strokec5 \
-\cb3                     \cf6 \strokec6 <\cf2 \strokec2 p\cf5 \strokec5  \cf4 \strokec4 class\cf6 \strokec6 =\cf7 \strokec7 "text-stone-400 text-xs font-bold uppercase"\cf6 \strokec6 >\cf5 \strokec5 US Market Size\cf6 \strokec6 </\cf2 \strokec2 p\cf6 \strokec6 >\cf5 \cb1 \strokec5 \
-\cb3                     \cf6 \strokec6 <\cf2 \strokec2 p\cf5 \strokec5  \cf4 \strokec4 class\cf6 \strokec6 =\cf7 \strokec7 "text-4xl font-black text-stone-800"\cf6 \strokec6 >\cf5 \strokec5 25M\cf6 \strokec6 </\cf2 \strokec2 p\cf6 \strokec6 >\cf5 \cb1 \strokec5 \
-\cb3                     \cf6 \strokec6 <\cf2 \strokec2 p\cf5 \strokec5  \cf4 \strokec4 class\cf6 \strokec6 =\cf7 \strokec7 "text-sm text-stone-500"\cf6 \strokec6 >\cf5 \strokec5 Patients with DB\cf6 \strokec6 </\cf2 \strokec2 p\cf6 \strokec6 >\cf5 \cb1 \strokec5 \
-\cb3                 \cf6 \strokec6 </\cf2 \strokec2 div\cf6 \strokec6 >\cf5 \cb1 \strokec5 \
-\cb3             \cf6 \strokec6 </\cf2 \strokec2 div\cf6 \strokec6 >\cf5 \cb1 \strokec5 \
-\cb3             \cf6 \strokec6 <\cf2 \strokec2 div\cf5 \strokec5  \cf4 \strokec4 class\cf6 \strokec6 =\cf7 \strokec7 "lg:col-span-2 bg-white p-8 rounded-2xl border border-stone-200"\cf6 \strokec6 >\cf5 \cb1 \strokec5 \
-\cb3                 \cf6 \strokec6 <\cf2 \strokec2 h3\cf5 \strokec5  \cf4 \strokec4 class\cf6 \strokec6 =\cf7 \strokec7 "font-bold text-stone-800 mb-6"\cf6 \strokec6 >\cf5 \strokec5 Market Penetration vs. Untapped Potential\cf6 \strokec6 </\cf2 \strokec2 h3\cf6 \strokec6 >\cf5 \cb1 \strokec5 \
-\cb3                 \cf6 \strokec6 <\cf2 \strokec2 div\cf5 \strokec5  \cf4 \strokec4 class\cf6 \strokec6 =\cf7 \strokec7 "chart-container"\cf6 \strokec6 >\cf5 \cb1 \strokec5 \
-\cb3                     \cf6 \strokec6 <\cf2 \strokec2 canvas\cf5 \strokec5  \cf4 \strokec4 id\cf6 \strokec6 =\cf7 \strokec7 "chartBasics"\cf6 \strokec6 ></\cf2 \strokec2 canvas\cf6 \strokec6 >\cf5 \cb1 \strokec5 \
-\cb3                 \cf6 \strokec6 </\cf2 \strokec2 div\cf6 \strokec6 >\cf5 \cb1 \strokec5 \
-\cb3                 \cf6 \strokec6 <\cf2 \strokec2 p\cf5 \strokec5  \cf4 \strokec4 class\cf6 \strokec6 =\cf7 \strokec7 "mt-6 text-xs text-stone-400 italic text-center"\cf6 \strokec6 >\cf5 \strokec5 Note: 90%+ of the market remains undiagnosed or using ineffective OTC treatments.\cf6 \strokec6 </\cf2 \strokec2 p\cf6 \strokec6 >\cf5 \cb1 \strokec5 \
-\cb3             \cf6 \strokec6 </\cf2 \strokec2 div\cf6 \strokec6 >\cf5 \cb1 \strokec5 \
-\cb3         \cf6 \strokec6 </\cf2 \strokec2 div\cf6 \strokec6 >\cf5 \cb1 \strokec5 \
-\cb3     \cf6 \strokec6 </\cf2 \strokec2 section\cf6 \strokec6 >\cf5 \cb1 \strokec5 \
-\
-\cb3     \cf6 \strokec6 <\cf2 \strokec2 section\cf5 \strokec5  \cf4 \strokec4 id\cf6 \strokec6 =\cf7 \strokec7 "sec-threats"\cf5 \strokec5  \cf4 \strokec4 class\cf6 \strokec6 =\cf7 \strokec7 "content-view hidden animate-view"\cf6 \strokec6 >\cf5 \cb1 \strokec5 \
-\cb3         \cf6 \strokec6 <\cf2 \strokec2 div\cf5 \strokec5  \cf4 \strokec4 class\cf6 \strokec6 =\cf7 \strokec7 "mb-10 text-center max-w-2xl mx-auto"\cf6 \strokec6 >\cf5 \cb1 \strokec5 \
-\cb3             \cf6 \strokec6 <\cf2 \strokec2 h2\cf5 \strokec5  \cf4 \strokec4 class\cf6 \strokec6 =\cf7 \strokec7 "text-3xl font-black text-stone-900 mb-4"\cf6 \strokec6 >\cf5 \strokec5 Strategic Moats & Vulnerabilities\cf6 \strokec6 </\cf2 \strokec2 h2\cf6 \strokec6 >\cf5 \cb1 \strokec5 \
-\cb3             \cf6 \strokec6 <\cf2 \strokec2 p\cf5 \strokec5  \cf4 \strokec4 class\cf6 \strokec6 =\cf7 \strokec7 "text-stone-500"\cf6 \strokec6 >\cf5 \strokec5 The biggest threat is not a competitor drug\'97it is the status quo. We are fighting the "Good Enough" mindset of Eye Care Professionals (ECPs).\cf6 \strokec6 </\cf2 \strokec2 p\cf6 \strokec6 >\cf5 \cb1 \strokec5 \
-\cb3         \cf6 \strokec6 </\cf2 \strokec2 div\cf6 \strokec6 >\cf5 \cb1 \strokec5 \
-\cb3         \cf6 \strokec6 <\cf2 \strokec2 div\cf5 \strokec5  \cf4 \strokec4 class\cf6 \strokec6 =\cf7 \strokec7 "grid grid-cols-1 lg:grid-cols-2 gap-10 items-center"\cf6 \strokec6 >\cf5 \cb1 \strokec5 \
-\cb3             \cf6 \strokec6 <\cf2 \strokec2 div\cf5 \strokec5  \cf4 \strokec4 class\cf6 \strokec6 =\cf7 \strokec7 "chart-container"\cf6 \strokec6 >\cf5 \cb1 \strokec5 \
-\cb3                 \cf6 \strokec6 <\cf2 \strokec2 canvas\cf5 \strokec5  \cf4 \strokec4 id\cf6 \strokec6 =\cf7 \strokec7 "chartThreats"\cf6 \strokec6 ></\cf2 \strokec2 canvas\cf6 \strokec6 >\cf5 \cb1 \strokec5 \
-\cb3             \cf6 \strokec6 </\cf2 \strokec2 div\cf6 \strokec6 >\cf5 \cb1 \strokec5 \
-\cb3             \cf6 \strokec6 <\cf2 \strokec2 div\cf5 \strokec5  \cf4 \strokec4 class\cf6 \strokec6 =\cf7 \strokec7 "space-y-4"\cf6 \strokec6 >\cf5 \cb1 \strokec5 \
-\cb3                 \cf6 \strokec6 <\cf2 \strokec2 div\cf5 \strokec5  \cf4 \strokec4 class\cf6 \strokec6 =\cf7 \strokec7 "p-5 bg-white rounded-xl border-l-4 border-amber-600 shadow-sm"\cf6 \strokec6 >\cf5 \cb1 \strokec5 \
-\cb3                     \cf6 \strokec6 <\cf2 \strokec2 h4\cf5 \strokec5  \cf4 \strokec4 class\cf6 \strokec6 =\cf7 \strokec7 "font-bold text-stone-800"\cf6 \strokec6 >\cf5 \strokec5 Payer Friction\cf6 \strokec6 </\cf2 \strokec2 h4\cf6 \strokec6 >\cf5 \cb1 \strokec5 \
-\cb3                     \cf6 \strokec6 <\cf2 \strokec2 p\cf5 \strokec5  \cf4 \strokec4 class\cf6 \strokec6 =\cf7 \strokec7 "text-sm text-stone-600 mt-1"\cf6 \strokec6 >\cf5 \strokec5 Medicare Part D coverage lags commercial, leading to high GtN (Gross-to-Net) compression in early launch years.\cf6 \strokec6 </\cf2 \strokec2 p\cf6 \strokec6 >\cf5 \cb1 \strokec5 \
-\cb3                 \cf6 \strokec6 </\cf2 \strokec2 div\cf6 \strokec6 >\cf5 \cb1 \strokec5 \
-\cb3                 \cf6 \strokec6 <\cf2 \strokec2 div\cf5 \strokec5  \cf4 \strokec4 class\cf6 \strokec6 =\cf7 \strokec7 "p-5 bg-white rounded-xl border-l-4 border-stone-800 shadow-sm"\cf6 \strokec6 >\cf5 \cb1 \strokec5 \
-\cb3                     \cf6 \strokec6 <\cf2 \strokec2 h4\cf5 \strokec5  \cf4 \strokec4 class\cf6 \strokec6 =\cf7 \strokec7 "font-bold text-stone-800"\cf6 \strokec6 >\cf5 \strokec5 Diagnostic Gap\cf6 \strokec6 </\cf2 \strokec2 h4\cf6 \strokec6 >\cf5 \cb1 \strokec5 \
-\cb3                     \cf6 \strokec6 <\cf2 \strokec2 p\cf5 \strokec5  \cf4 \strokec4 class\cf6 \strokec6 =\cf7 \strokec7 "text-sm text-stone-600 mt-1"\cf6 \strokec6 >\cf5 \strokec5 ECPs often treat "dry eye" generally rather than looking for collarettes (mites), leading to XDEMVY being a 2nd or 3rd line choice.\cf6 \strokec6 </\cf2 \strokec2 p\cf6 \strokec6 >\cf5 \cb1 \strokec5 \
-\cb3                 \cf6 \strokec6 </\cf2 \strokec2 div\cf6 \strokec6 >\cf5 \cb1 \strokec5 \
-\cb3                 \cf6 \strokec6 <\cf2 \strokec2 div\cf5 \strokec5  \cf4 \strokec4 class\cf6 \strokec6 =\cf7 \strokec7 "p-5 bg-white rounded-xl border-l-4 border-teal-700 shadow-sm"\cf6 \strokec6 >\cf5 \cb1 \strokec5 \
-\cb3                     \cf6 \strokec6 <\cf2 \strokec2 h4\cf5 \strokec5  \cf4 \strokec4 class\cf6 \strokec6 =\cf7 \strokec7 "font-bold text-stone-800"\cf6 \strokec6 >\cf5 \strokec5 Compliance & Recurrence\cf6 \strokec6 </\cf2 \strokec2 h4\cf6 \strokec6 >\cf5 \cb1 \strokec5 \
-\cb3                     \cf6 \strokec6 <\cf2 \strokec2 p\cf5 \strokec5  \cf4 \strokec4 class\cf6 \strokec6 =\cf7 \strokec7 "text-sm text-stone-600 mt-1"\cf6 \strokec6 >\cf5 \strokec5 Patients stopping the 6-week drop regimen early could lead to suboptimal outcomes and perceived lack of efficacy.\cf6 \strokec6 </\cf2 \strokec2 p\cf6 \strokec6 >\cf5 \cb1 \strokec5 \
-\cb3                 \cf6 \strokec6 </\cf2 \strokec2 div\cf6 \strokec6 >\cf5 \cb1 \strokec5 \
-\cb3             \cf6 \strokec6 </\cf2 \strokec2 div\cf6 \strokec6 >\cf5 \cb1 \strokec5 \
-\cb3         \cf6 \strokec6 </\cf2 \strokec2 div\cf6 \strokec6 >\cf5 \cb1 \strokec5 \
-\cb3     \cf6 \strokec6 </\cf2 \strokec2 section\cf6 \strokec6 >\cf5 \cb1 \strokec5 \
-\
-\cb3     \cf6 \strokec6 <\cf2 \strokec2 section\cf5 \strokec5  \cf4 \strokec4 id\cf6 \strokec6 =\cf7 \strokec7 "sec-nearterm"\cf5 \strokec5  \cf4 \strokec4 class\cf6 \strokec6 =\cf7 \strokec7 "content-view hidden animate-view"\cf6 \strokec6 >\cf5 \cb1 \strokec5 \
-\cb3         \cf6 \strokec6 <\cf2 \strokec2 div\cf5 \strokec5  \cf4 \strokec4 class\cf6 \strokec6 =\cf7 \strokec7 "bg-white p-8 rounded-2xl border border-stone-200 mb-8"\cf6 \strokec6 >\cf5 \cb1 \strokec5 \
-\cb3             \cf6 \strokec6 <\cf2 \strokec2 h3\cf5 \strokec5  \cf4 \strokec4 class\cf6 \strokec6 =\cf7 \strokec7 "text-xl font-bold text-stone-900 mb-2"\cf6 \strokec6 >\cf5 \strokec5 12-18 Month Growth Catalyst: Market Access\cf6 \strokec6 </\cf2 \strokec2 h3\cf6 \strokec6 >\cf5 \cb1 \strokec5 \
-\cb3             \cf6 \strokec6 <\cf2 \strokec2 p\cf5 \strokec5  \cf4 \strokec4 class\cf6 \strokec6 =\cf7 \strokec7 "text-stone-500 text-sm mb-8"\cf6 \strokec6 >\cf5 \strokec5 Success is measured by "The Three As": Awareness, Access, and Adoption. Our primary KPI is Medicare Part D expansion.\cf6 \strokec6 </\cf2 \strokec2 p\cf6 \strokec6 >\cf5 \cb1 \strokec5 \
-\cb3             \cf6 \strokec6 <\cf2 \strokec2 div\cf5 \strokec5  \cf4 \strokec4 class\cf6 \strokec6 =\cf7 \strokec7 "chart-container"\cf6 \strokec6 >\cf5 \cb1 \strokec5 \
-\cb3                 \cf6 \strokec6 <\cf2 \strokec2 canvas\cf5 \strokec5  \cf4 \strokec4 id\cf6 \strokec6 =\cf7 \strokec7 "chartNearTerm"\cf6 \strokec6 ></\cf2 \strokec2 canvas\cf6 \strokec6 >\cf5 \cb1 \strokec5 \
-\cb3             \cf6 \strokec6 </\cf2 \strokec2 div\cf6 \strokec6 >\cf5 \cb1 \strokec5 \
-\cb3         \cf6 \strokec6 </\cf2 \strokec2 div\cf6 \strokec6 >\cf5 \cb1 \strokec5 \
-\cb3         \cf6 \strokec6 <\cf2 \strokec2 div\cf5 \strokec5  \cf4 \strokec4 class\cf6 \strokec6 =\cf7 \strokec7 "grid grid-cols-1 md:grid-cols-3 gap-6"\cf6 \strokec6 >\cf5 \cb1 \strokec5 \
-\cb3             \cf6 \strokec6 <\cf2 \strokec2 div\cf5 \strokec5  \cf4 \strokec4 class\cf6 \strokec6 =\cf7 \strokec7 "p-6 bg-stone-100 rounded-xl"\cf6 \strokec6 >\cf5 \cb1 \strokec5 \
-\cb3                 \cf6 \strokec6 <\cf2 \strokec2 p\cf5 \strokec5  \cf4 \strokec4 class\cf6 \strokec6 =\cf7 \strokec7 "font-bold text-teal-800"\cf6 \strokec6 >\cf5 \strokec5 DTC Activation\cf6 \strokec6 </\cf2 \strokec2 p\cf6 \strokec6 >\cf5 \cb1 \strokec5 \
-\cb3                 \cf6 \strokec6 <\cf2 \strokec2 p\cf5 \strokec5  \cf4 \strokec4 class\cf6 \strokec6 =\cf7 \strokec7 "text-xs text-stone-600 mt-2"\cf6 \strokec6 >\cf5 \strokec5 Scaling "Look at the Lids" to drive patients into clinics asking for XDEMVY by name.\cf6 \strokec6 </\cf2 \strokec2 p\cf6 \strokec6 >\cf5 \cb1 \strokec5 \
-\cb3             \cf6 \strokec6 </\cf2 \strokec2 div\cf6 \strokec6 >\cf5 \cb1 \strokec5 \
-\cb3             \cf6 \strokec6 <\cf2 \strokec2 div\cf5 \strokec5  \cf4 \strokec4 class\cf6 \strokec6 =\cf7 \strokec7 "p-6 bg-stone-100 rounded-xl"\cf6 \strokec6 >\cf5 \cb1 \strokec5 \
-\cb3                 \cf6 \strokec6 <\cf2 \strokec2 p\cf5 \strokec5  \cf4 \strokec4 class\cf6 \strokec6 =\cf7 \strokec7 "font-bold text-teal-800"\cf6 \strokec6 >\cf5 \strokec5 Sales Force Density\cf6 \strokec6 </\cf2 \strokec2 p\cf6 \strokec6 >\cf5 \cb1 \strokec5 \
-\cb3                 \cf6 \strokec6 <\cf2 \strokec2 p\cf5 \strokec5  \cf4 \strokec4 class\cf6 \strokec6 =\cf7 \strokec7 "text-xs text-stone-600 mt-2"\cf6 \strokec6 >\cf5 \strokec5 Targeting high-volume Optometrists who currently manage the majority of DB patients.\cf6 \strokec6 </\cf2 \strokec2 p\cf6 \strokec6 >\cf5 \cb1 \strokec5 \
-\cb3             \cf6 \strokec6 </\cf2 \strokec2 div\cf6 \strokec6 >\cf5 \cb1 \strokec5 \
-\cb3             \cf6 \strokec6 <\cf2 \strokec2 div\cf5 \strokec5  \cf4 \strokec4 class\cf6 \strokec6 =\cf7 \strokec7 "p-6 bg-stone-100 rounded-xl"\cf6 \strokec6 >\cf5 \cb1 \strokec5 \
-\cb3                 \cf6 \strokec6 <\cf2 \strokec2 p\cf5 \strokec5  \cf4 \strokec4 class\cf6 \strokec6 =\cf7 \strokec7 "font-bold text-teal-800"\cf6 \strokec6 >\cf5 \strokec5 Price Integrity\cf6 \strokec6 </\cf2 \strokec2 p\cf6 \strokec6 >\cf5 \cb1 \strokec5 \
-\cb3                 \cf6 \strokec6 <\cf2 \strokec2 p\cf5 \strokec5  \cf4 \strokec4 class\cf6 \strokec6 =\cf7 \strokec7 "text-xs text-stone-600 mt-2"\cf6 \strokec6 >\cf5 \strokec5 Reducing reliance on co-pay cards as commercial coverage hits 80%+ levels.\cf6 \strokec6 </\cf2 \strokec2 p\cf6 \strokec6 >\cf5 \cb1 \strokec5 \
-\cb3             \cf6 \strokec6 </\cf2 \strokec2 div\cf6 \strokec6 >\cf5 \cb1 \strokec5 \
-\cb3         \cf6 \strokec6 </\cf2 \strokec2 div\cf6 \strokec6 >\cf5 \cb1 \strokec5 \
-\cb3     \cf6 \strokec6 </\cf2 \strokec2 section\cf6 \strokec6 >\cf5 \cb1 \strokec5 \
-\
-\cb3     \cf6 \strokec6 <\cf2 \strokec2 section\cf5 \strokec5  \cf4 \strokec4 id\cf6 \strokec6 =\cf7 \strokec7 "sec-longterm"\cf5 \strokec5  \cf4 \strokec4 class\cf6 \strokec6 =\cf7 \strokec7 "content-view hidden animate-view"\cf6 \strokec6 >\cf5 \cb1 \strokec5 \
-\cb3         \cf6 \strokec6 <\cf2 \strokec2 div\cf5 \strokec5  \cf4 \strokec4 class\cf6 \strokec6 =\cf7 \strokec7 "mb-10"\cf6 \strokec6 >\cf5 \cb1 \strokec5 \
-\cb3             \cf6 \strokec6 <\cf2 \strokec2 h2\cf5 \strokec5  \cf4 \strokec4 class\cf6 \strokec6 =\cf7 \strokec7 "text-2xl font-bold text-stone-900"\cf6 \strokec6 >\cf5 \strokec5 Pipeline Lifecycle (2-4 Years)\cf6 \strokec6 </\cf2 \strokec2 h2\cf6 \strokec6 >\cf5 \cb1 \strokec5 \
-\cb3             \cf6 \strokec6 <\cf2 \strokec2 p\cf5 \strokec5  \cf4 \strokec4 class\cf6 \strokec6 =\cf7 \strokec7 "text-stone-500 text-sm"\cf6 \strokec6 >\cf5 \strokec5 Beyond DB: Leveraging lotilaner for multi-therapeutic leadership.\cf6 \strokec6 </\cf2 \strokec2 p\cf6 \strokec6 >\cf5 \cb1 \strokec5 \
-\cb3         \cf6 \strokec6 </\cf2 \strokec2 div\cf6 \strokec6 >\cf5 \cb1 \strokec5 \
-\cb3         \cf6 \strokec6 <\cf2 \strokec2 div\cf5 \strokec5  \cf4 \strokec4 class\cf6 \strokec6 =\cf7 \strokec7 "grid grid-cols-1 md:grid-cols-2 gap-6"\cf6 \strokec6 >\cf5 \cb1 \strokec5 \
-\cb3             \cf6 \strokec6 <\cf2 \strokec2 div\cf5 \strokec5  \cf4 \strokec4 class\cf6 \strokec6 =\cf7 \strokec7 "p-6 bg-white border border-stone-200 rounded-2xl card-hover"\cf5 \strokec5  \cf4 \strokec4 onclick\cf6 \strokec6 =\cf7 \strokec7 "showPipe('tp03')"\cf6 \strokec6 >\cf5 \cb1 \strokec5 \
-\cb3                 \cf6 \strokec6 <\cf2 \strokec2 span\cf5 \strokec5  \cf4 \strokec4 class\cf6 \strokec6 =\cf7 \strokec7 "text-xs font-bold bg-teal-100 text-teal-800 px-2 py-1 rounded"\cf6 \strokec6 >\cf5 \strokec5 PHASE 3\cf6 \strokec6 </\cf2 \strokec2 span\cf6 \strokec6 >\cf5 \cb1 \strokec5 \
-\cb3                 \cf6 \strokec6 <\cf2 \strokec2 h4\cf5 \strokec5  \cf4 \strokec4 class\cf6 \strokec6 =\cf7 \strokec7 "text-xl font-bold mt-2"\cf6 \strokec6 >\cf5 \strokec5 TP-03 for MGD\cf6 \strokec6 </\cf2 \strokec2 h4\cf6 \strokec6 >\cf5 \cb1 \strokec5 \
-\cb3                 \cf6 \strokec6 <\cf2 \strokec2 p\cf5 \strokec5  \cf4 \strokec4 class\cf6 \strokec6 =\cf7 \strokec7 "text-sm text-stone-500 mt-1"\cf6 \strokec6 >\cf5 \strokec5 Meibomian Gland Dysfunction expansion.\cf6 \strokec6 </\cf2 \strokec2 p\cf6 \strokec6 >\cf5 \cb1 \strokec5 \
-\cb3             \cf6 \strokec6 </\cf2 \strokec2 div\cf6 \strokec6 >\cf5 \cb1 \strokec5 \
-\cb3             \cf6 \strokec6 <\cf2 \strokec2 div\cf5 \strokec5  \cf4 \strokec4 class\cf6 \strokec6 =\cf7 \strokec7 "p-6 bg-white border border-stone-200 rounded-2xl card-hover"\cf5 \strokec5  \cf4 \strokec4 onclick\cf6 \strokec6 =\cf7 \strokec7 "showPipe('tp04')"\cf6 \strokec6 >\cf5 \cb1 \strokec5 \
-\cb3                 \cf6 \strokec6 <\cf2 \strokec2 span\cf5 \strokec5  \cf4 \strokec4 class\cf6 \strokec6 =\cf7 \strokec7 "text-xs font-bold bg-amber-100 text-amber-800 px-2 py-1 rounded"\cf6 \strokec6 >\cf5 \strokec5 PHASE 2\cf6 \strokec6 </\cf2 \strokec2 span\cf6 \strokec6 >\cf5 \cb1 \strokec5 \
-\cb3                 \cf6 \strokec6 <\cf2 \strokec2 h4\cf5 \strokec5  \cf4 \strokec4 class\cf6 \strokec6 =\cf7 \strokec7 "text-xl font-bold mt-2"\cf6 \strokec6 >\cf5 \strokec5 TP-04 for Rosacea\cf6 \strokec6 </\cf2 \strokec2 h4\cf6 \strokec6 >\cf5 \cb1 \strokec5 \
-\cb3                 \cf6 \strokec6 <\cf2 \strokec2 p\cf5 \strokec5  \cf4 \strokec4 class\cf6 \strokec6 =\cf7 \strokec7 "text-sm text-stone-500 mt-1"\cf6 \strokec6 >\cf5 \strokec5 Moving into the Dermatology space.\cf6 \strokec6 </\cf2 \strokec2 p\cf6 \strokec6 >\cf5 \cb1 \strokec5 \
-\cb3             \cf6 \strokec6 </\cf2 \strokec2 div\cf6 \strokec6 >\cf5 \cb1 \strokec5 \
-\cb3             \cf6 \strokec6 <\cf2 \strokec2 div\cf5 \strokec5  \cf4 \strokec4 class\cf6 \strokec6 =\cf7 \strokec7 "p-6 bg-white border border-stone-200 rounded-2xl card-hover"\cf5 \strokec5  \cf4 \strokec4 onclick\cf6 \strokec6 =\cf7 \strokec7 "showPipe('tp05')"\cf6 \strokec6 >\cf5 \cb1 \strokec5 \
-\cb3                 \cf6 \strokec6 <\cf2 \strokec2 span\cf5 \strokec5  \cf4 \strokec4 class\cf6 \strokec6 =\cf7 \strokec7 "text-xs font-bold bg-stone-200 text-stone-800 px-2 py-1 rounded"\cf6 \strokec6 >\cf5 \strokec5 EARLY\cf6 \strokec6 </\cf2 \strokec2 span\cf6 \strokec6 >\cf5 \cb1 \strokec5 \
-\cb3                 \cf6 \strokec6 <\cf2 \strokec2 h4\cf5 \strokec5  \cf4 \strokec4 class\cf6 \strokec6 =\cf7 \strokec7 "text-xl font-bold mt-2"\cf6 \strokec6 >\cf5 \strokec5 TP-05 for Lyme\cf6 \strokec6 </\cf2 \strokec2 h4\cf6 \strokec6 >\cf5 \cb1 \strokec5 \
-\cb3                 \cf6 \strokec6 <\cf2 \strokec2 p\cf5 \strokec5  \cf4 \strokec4 class\cf6 \strokec6 =\cf7 \strokec7 "text-sm text-stone-500 mt-1"\cf6 \strokec6 >\cf5 \strokec5 Oral prophylaxis for Lyme disease.\cf6 \strokec6 </\cf2 \strokec2 p\cf6 \strokec6 >\cf5 \cb1 \strokec5 \
-\cb3             \cf6 \strokec6 </\cf2 \strokec2 div\cf6 \strokec6 >\cf5 \cb1 \strokec5 \
-\cb3             \cf6 \strokec6 <\cf2 \strokec2 div\cf5 \strokec5  \cf4 \strokec4 id\cf6 \strokec6 =\cf7 \strokec7 "pipe-detail"\cf5 \strokec5  \cf4 \strokec4 class\cf6 \strokec6 =\cf7 \strokec7 "p-6 bg-stone-900 text-white rounded-2xl flex flex-col justify-center"\cf6 \strokec6 >\cf5 \cb1 \strokec5 \
-\cb3                 \cf6 \strokec6 <\cf2 \strokec2 p\cf5 \strokec5  \cf4 \strokec4 id\cf6 \strokec6 =\cf7 \strokec7 "pipe-title"\cf5 \strokec5  \cf4 \strokec4 class\cf6 \strokec6 =\cf7 \strokec7 "font-bold text-lg"\cf6 \strokec6 >\cf5 \strokec5 Select a pipeline asset\cf6 \strokec6 </\cf2 \strokec2 p\cf6 \strokec6 >\cf5 \cb1 \strokec5 \
-\cb3                 \cf6 \strokec6 <\cf2 \strokec2 p\cf5 \strokec5  \cf4 \strokec4 id\cf6 \strokec6 =\cf7 \strokec7 "pipe-desc"\cf5 \strokec5  \cf4 \strokec4 class\cf6 \strokec6 =\cf7 \strokec7 "text-stone-400 text-sm mt-2"\cf6 \strokec6 >\cf5 \strokec5 Click a card to see the strategic rationale.\cf6 \strokec6 </\cf2 \strokec2 p\cf6 \strokec6 >\cf5 \cb1 \strokec5 \
-\cb3             \cf6 \strokec6 </\cf2 \strokec2 div\cf6 \strokec6 >\cf5 \cb1 \strokec5 \
-\cb3         \cf6 \strokec6 </\cf2 \strokec2 div\cf6 \strokec6 >\cf5 \cb1 \strokec5 \
-\cb3     \cf6 \strokec6 </\cf2 \strokec2 section\cf6 \strokec6 >\cf5 \cb1 \strokec5 \
-\
-\cf6 \cb3 \strokec6 </\cf2 \strokec2 main\cf6 \strokec6 >\cf5 \cb1 \strokec5 \
-\
-\cf6 \cb3 \strokec6 <\cf2 \strokec2 footer\cf5 \strokec5  \cf4 \strokec4 class\cf6 \strokec6 =\cf7 \strokec7 "p-8 text-center text-stone-400 text-xs border-t border-stone-100"\cf6 \strokec6 >\cf5 \cb1 \strokec5 \
-\cb3     \cf6 \strokec6 <\cf2 \strokec2 p\cf6 \strokec6 >\cf5 \strokec5 &copy; 2024 Strategy Dossier | Generated for Interview Context\cf6 \strokec6 </\cf2 \strokec2 p\cf6 \strokec6 >\cf5 \cb1 \strokec5 \
-\cf6 \cb3 \strokec6 </\cf2 \strokec2 footer\cf6 \strokec6 >\cf5 \cb1 \strokec5 \
-\
-\cf6 \cb3 \strokec6 <\cf2 \strokec2 script\cf6 \strokec6 >\cf5 \cb1 \strokec5 \
-\cf11 \cb3 \strokec11 const\cf5 \strokec5  pipelineData \cf8 \strokec8 =\cf5 \strokec5  \cf8 \strokec8 \{\cf5 \cb1 \strokec5 \
-\cb3     tp03\cf8 \strokec8 :\cf5 \strokec5  \cf8 \strokec8 \{\cf5 \strokec5  title\cf8 \strokec8 :\cf5 \strokec5  \cf9 \strokec9 "TP-03: MGD expansion"\cf8 \strokec8 ,\cf5 \strokec5  desc\cf8 \strokec8 :\cf5 \strokec5  \cf9 \strokec9 "Highest strategic synergy. Uses existing sales force to double the addressable market within eye care."\cf5 \strokec5  \cf8 \strokec8 \},\cf5 \cb1 \strokec5 \
-\cb3     tp04\cf8 \strokec8 :\cf5 \strokec5  \cf8 \strokec8 \{\cf5 \strokec5  title\cf8 \strokec8 :\cf5 \strokec5  \cf9 \strokec9 "TP-04: Rosacea"\cf8 \strokec8 ,\cf5 \strokec5  desc\cf8 \strokec8 :\cf5 \strokec5  \cf9 \strokec9 "A pivot into Dermatology. Will require a partner or a new specialized sales network."\cf5 \strokec5  \cf8 \strokec8 \},\cf5 \cb1 \strokec5 \
-\cb3     tp05\cf8 \strokec8 :\cf5 \strokec5  \cf8 \strokec8 \{\cf5 \strokec5  title\cf8 \strokec8 :\cf5 \strokec5  \cf9 \strokec9 "TP-05: Lyme Disease"\cf8 \strokec8 ,\cf5 \strokec5  desc\cf8 \strokec8 :\cf5 \strokec5  \cf9 \strokec9 "A high-risk, high-reward systemic play. Targets a massive unmet need in primary care."\cf5 \strokec5  \cf8 \strokec8 \}\cf5 \cb1 \strokec5 \
-\cf8 \cb3 \strokec8 \};\cf5 \cb1 \strokec5 \
-\
-\cf11 \cb3 \strokec11 const\cf5 \strokec5  labelsWrap \cf8 \strokec8 =\cf5 \strokec5  \cf8 \strokec8 (\cf5 \strokec5 lbl\cf8 \strokec8 )\cf5 \strokec5  \cf8 \strokec8 =>\cf5 \strokec5  lbl\cf8 \strokec8 .\cf5 \strokec5 length \cf8 \strokec8 >\cf5 \strokec5  \cf13 \strokec13 16\cf5 \strokec5  \cf8 \strokec8 ?\cf5 \strokec5  \cf8 \strokec8 [\cf5 \strokec5 lbl\cf8 \strokec8 .\cf5 \strokec5 slice\cf8 \strokec8 (\cf13 \strokec13 0\cf8 \strokec8 ,\cf5 \strokec5  \cf13 \strokec13 16\cf8 \strokec8 ),\cf5 \strokec5  lbl\cf8 \strokec8 .\cf5 \strokec5 slice\cf8 \strokec8 (\cf13 \strokec13 16\cf8 \strokec8 )]\cf5 \strokec5  \cf8 \strokec8 :\cf5 \strokec5  lbl\cf8 \strokec8 ;\cf5 \cb1 \strokec5 \
-\
-\cf11 \cb3 \strokec11 const\cf5 \strokec5  tooltipConfig \cf8 \strokec8 =\cf5 \strokec5  \cf8 \strokec8 \{\cf5 \cb1 \strokec5 \
-\cb3     callbacks\cf8 \strokec8 :\cf5 \strokec5  \cf8 \strokec8 \{\cf5 \cb1 \strokec5 \
-\cb3         title\cf8 \strokec8 :\cf5 \strokec5  \cf8 \strokec8 (\cf5 \strokec5 items\cf8 \strokec8 )\cf5 \strokec5  \cf8 \strokec8 =>\cf5 \strokec5  \cf8 \strokec8 \{\cf5 \cb1 \strokec5 \
-\cb3             \cf11 \strokec11 const\cf5 \strokec5  label \cf8 \strokec8 =\cf5 \strokec5  items\cf8 \strokec8 [\cf13 \strokec13 0\cf8 \strokec8 ].\cf5 \strokec5 chart\cf8 \strokec8 .\cf5 \strokec5 data\cf8 \strokec8 .\cf5 \strokec5 labels\cf8 \strokec8 [\cf5 \strokec5 items\cf8 \strokec8 [\cf13 \strokec13 0\cf8 \strokec8 ].\cf5 \strokec5 dataIndex\cf8 \strokec8 ];\cf5 \cb1 \strokec5 \
-\cb3             \cf11 \strokec11 return\cf5 \strokec5  \cf14 \strokec14 Array\cf8 \strokec8 .\cf5 \strokec5 isArray\cf8 \strokec8 (\cf5 \strokec5 label\cf8 \strokec8 )\cf5 \strokec5  \cf8 \strokec8 ?\cf5 \strokec5  label\cf8 \strokec8 .\cf5 \strokec5 join\cf8 \strokec8 (\cf9 \strokec9 ' '\cf8 \strokec8 )\cf5 \strokec5  \cf8 \strokec8 :\cf5 \strokec5  label\cf8 \strokec8 ;\cf5 \cb1 \strokec5 \
-\cb3         \cf8 \strokec8 \}\cf5 \cb1 \strokec5 \
-\cb3     \cf8 \strokec8 \}\cf5 \cb1 \strokec5 \
-\cf8 \cb3 \strokec8 \};\cf5 \cb1 \strokec5 \
-\
-\cf11 \cb3 \strokec11 function\cf5 \strokec5  navTo\cf8 \strokec8 (\cf5 \strokec5 id\cf8 \strokec8 )\cf5 \strokec5  \cf8 \strokec8 \{\cf5 \cb1 \strokec5 \
-\cb3     document\cf8 \strokec8 .\cf5 \strokec5 querySelectorAll\cf8 \strokec8 (\cf9 \strokec9 '.content-view'\cf8 \strokec8 ).\cf5 \strokec5 forEach\cf8 \strokec8 (\cf5 \strokec5 v \cf8 \strokec8 =>\cf5 \strokec5  v\cf8 \strokec8 .\cf5 \strokec5 classList\cf8 \strokec8 .\cf5 \strokec5 add\cf8 \strokec8 (\cf9 \strokec9 'hidden'\cf8 \strokec8 ));\cf5 \cb1 \strokec5 \
-\cb3     document\cf8 \strokec8 .\cf5 \strokec5 getElementById\cf8 \strokec8 (\cf9 \strokec9 'sec-'\cf5 \strokec5  \cf8 \strokec8 +\cf5 \strokec5  id\cf8 \strokec8 ).\cf5 \strokec5 classList\cf8 \strokec8 .\cf5 \strokec5 remove\cf8 \strokec8 (\cf9 \strokec9 'hidden'\cf8 \strokec8 );\cf5 \cb1 \strokec5 \
-\cb3     document\cf8 \strokec8 .\cf5 \strokec5 querySelectorAll\cf8 \strokec8 (\cf9 \strokec9 '.tab-btn'\cf8 \strokec8 ).\cf5 \strokec5 forEach\cf8 \strokec8 (\cf5 \strokec5 b \cf8 \strokec8 =>\cf5 \strokec5  b\cf8 \strokec8 .\cf5 \strokec5 classList\cf8 \strokec8 .\cf5 \strokec5 remove\cf8 \strokec8 (\cf9 \strokec9 'tab-active'\cf8 \strokec8 ));\cf5 \cb1 \strokec5 \
-\cb3     document\cf8 \strokec8 .\cf5 \strokec5 getElementById\cf8 \strokec8 (\cf9 \strokec9 'btn-'\cf5 \strokec5  \cf8 \strokec8 +\cf5 \strokec5  id\cf8 \strokec8 ).\cf5 \strokec5 classList\cf8 \strokec8 .\cf5 \strokec5 add\cf8 \strokec8 (\cf9 \strokec9 'tab-active'\cf8 \strokec8 );\cf5 \cb1 \strokec5 \
-\cf8 \cb3 \strokec8 \}\cf5 \cb1 \strokec5 \
-\
-\cf11 \cb3 \strokec11 function\cf5 \strokec5  showPipe\cf8 \strokec8 (\cf5 \strokec5 id\cf8 \strokec8 )\cf5 \strokec5  \cf8 \strokec8 \{\cf5 \cb1 \strokec5 \
-\cb3     \cf11 \strokec11 const\cf5 \strokec5  data \cf8 \strokec8 =\cf5 \strokec5  pipelineData\cf8 \strokec8 [\cf5 \strokec5 id\cf8 \strokec8 ];\cf5 \cb1 \strokec5 \
-\cb3     document\cf8 \strokec8 .\cf5 \strokec5 getElementById\cf8 \strokec8 (\cf9 \strokec9 'pipe-title'\cf8 \strokec8 ).\cf5 \strokec5 innerText \cf8 \strokec8 =\cf5 \strokec5  data\cf8 \strokec8 .\cf5 \strokec5 title\cf8 \strokec8 ;\cf5 \cb1 \strokec5 \
-\cb3     document\cf8 \strokec8 .\cf5 \strokec5 getElementById\cf8 \strokec8 (\cf9 \strokec9 'pipe-desc'\cf8 \strokec8 ).\cf5 \strokec5 innerText \cf8 \strokec8 =\cf5 \strokec5  data\cf8 \strokec8 .\cf5 \strokec5 desc\cf8 \strokec8 ;\cf5 \cb1 \strokec5 \
-\cf8 \cb3 \strokec8 \}\cf5 \cb1 \strokec5 \
-\
-\cb3 window\cf8 \strokec8 .\cf5 \strokec5 onload \cf8 \strokec8 =\cf5 \strokec5  \cf8 \strokec8 ()\cf5 \strokec5  \cf8 \strokec8 =>\cf5 \strokec5  \cf8 \strokec8 \{\cf5 \cb1 \strokec5 \
-\cb3     \cf12 \strokec12 // Market Chart\cf5 \cb1 \strokec5 \
-\cb3     \cf11 \strokec11 new\cf5 \strokec5  \cf14 \strokec14 Chart\cf8 \strokec8 (\cf5 \strokec5 document\cf8 \strokec8 .\cf5 \strokec5 getElementById\cf8 \strokec8 (\cf9 \strokec9 'chartBasics'\cf8 \strokec8 ).\cf5 \strokec5 getContext\cf8 \strokec8 (\cf9 \strokec9 '2d'\cf8 \strokec8 ),\cf5 \strokec5  \cf8 \strokec8 \{\cf5 \cb1 \strokec5 \
-\cb3         type\cf8 \strokec8 :\cf5 \strokec5  \cf9 \strokec9 'doughnut'\cf8 \strokec8 ,\cf5 \cb1 \strokec5 \
-\cb3         data\cf8 \strokec8 :\cf5 \strokec5  \cf8 \strokec8 \{\cf5 \cb1 \strokec5 \
-\cb3             labels\cf8 \strokec8 :\cf5 \strokec5  \cf8 \strokec8 [\cf9 \strokec9 'Untreated / Miscat.'\cf8 \strokec8 ,\cf5 \strokec5  \cf9 \strokec9 'Lid Hygiene (OTC)'\cf8 \strokec8 ,\cf5 \strokec5  \cf9 \strokec9 'XDEMVY (Rx)'\cf8 \strokec8 ],\cf5 \cb1 \strokec5 \
-\cb3             datasets\cf8 \strokec8 :\cf5 \strokec5  \cf8 \strokec8 [\{\cf5 \strokec5  data\cf8 \strokec8 :\cf5 \strokec5  \cf8 \strokec8 [\cf13 \strokec13 75\cf8 \strokec8 ,\cf5 \strokec5  \cf13 \strokec13 23\cf8 \strokec8 ,\cf5 \strokec5  \cf13 \strokec13 2\cf8 \strokec8 ],\cf5 \strokec5  backgroundColor\cf8 \strokec8 :\cf5 \strokec5  \cf8 \strokec8 [\cf9 \strokec9 '#f5f5f4'\cf8 \strokec8 ,\cf5 \strokec5  \cf9 \strokec9 '#d97706'\cf8 \strokec8 ,\cf5 \strokec5  \cf9 \strokec9 '#0f766e'\cf8 \strokec8 ],\cf5 \strokec5  borderWidth\cf8 \strokec8 :\cf5 \strokec5  \cf13 \strokec13 0\cf5 \strokec5  \cf8 \strokec8 \}]\cf5 \cb1 \strokec5 \
-\cb3         \cf8 \strokec8 \},\cf5 \cb1 \strokec5 \
-\cb3         options\cf8 \strokec8 :\cf5 \strokec5  \cf8 \strokec8 \{\cf5 \strokec5  responsive\cf8 \strokec8 :\cf5 \strokec5  \cf11 \strokec11 true\cf8 \strokec8 ,\cf5 \strokec5  maintainAspectRatio\cf8 \strokec8 :\cf5 \strokec5  \cf11 \strokec11 false\cf8 \strokec8 ,\cf5 \strokec5  plugins\cf8 \strokec8 :\cf5 \strokec5  \cf8 \strokec8 \{\cf5 \strokec5  legend\cf8 \strokec8 :\cf5 \strokec5  \cf8 \strokec8 \{\cf5 \strokec5  position\cf8 \strokec8 :\cf5 \strokec5  \cf9 \strokec9 'bottom'\cf5 \strokec5  \cf8 \strokec8 \},\cf5 \strokec5  tooltip\cf8 \strokec8 :\cf5 \strokec5  tooltipConfig \cf8 \strokec8 \}\cf5 \strokec5  \cf8 \strokec8 \}\cf5 \cb1 \strokec5 \
-\cb3     \cf8 \strokec8 \});\cf5 \cb1 \strokec5 \
-\
-\cb3     \cf12 \strokec12 // Threats Radar\cf5 \cb1 \strokec5 \
-\cb3     \cf11 \strokec11 new\cf5 \strokec5  \cf14 \strokec14 Chart\cf8 \strokec8 (\cf5 \strokec5 document\cf8 \strokec8 .\cf5 \strokec5 getElementById\cf8 \strokec8 (\cf9 \strokec9 'chartThreats'\cf8 \strokec8 ).\cf5 \strokec5 getContext\cf8 \strokec8 (\cf9 \strokec9 '2d'\cf8 \strokec8 ),\cf5 \strokec5  \cf8 \strokec8 \{\cf5 \cb1 \strokec5 \
-\cb3         type\cf8 \strokec8 :\cf5 \strokec5  \cf9 \strokec9 'radar'\cf8 \strokec8 ,\cf5 \cb1 \strokec5 \
-\cb3         data\cf8 \strokec8 :\cf5 \strokec5  \cf8 \strokec8 \{\cf5 \cb1 \strokec5 \
-\cb3             labels\cf8 \strokec8 :\cf5 \strokec5  \cf8 \strokec8 [\cf9 \strokec9 'Efficacy'\cf8 \strokec8 ,\cf5 \strokec5  \cf9 \strokec9 'Safety'\cf8 \strokec8 ,\cf5 \strokec5  \cf9 \strokec9 'Convenience'\cf8 \strokec8 ,\cf5 \strokec5  \cf9 \strokec9 'Access'\cf8 \strokec8 ,\cf5 \strokec5  \cf9 \strokec9 'Awareness'\cf8 \strokec8 ],\cf5 \cb1 \strokec5 \
-\cb3             datasets\cf8 \strokec8 :\cf5 \strokec5  \cf8 \strokec8 [\{\cf5 \cb1 \strokec5 \
-\cb3                 label\cf8 \strokec8 :\cf5 \strokec5  \cf9 \strokec9 'XDEMVY'\cf8 \strokec8 ,\cf5 \strokec5  data\cf8 \strokec8 :\cf5 \strokec5  \cf8 \strokec8 [\cf13 \strokec13 95\cf8 \strokec8 ,\cf5 \strokec5  \cf13 \strokec13 90\cf8 \strokec8 ,\cf5 \strokec5  \cf13 \strokec13 80\cf8 \strokec8 ,\cf5 \strokec5  \cf13 \strokec13 55\cf8 \strokec8 ,\cf5 \strokec5  \cf13 \strokec13 60\cf8 \strokec8 ],\cf5 \strokec5  borderColor\cf8 \strokec8 :\cf5 \strokec5  \cf9 \strokec9 '#0f766e'\cf8 \strokec8 ,\cf5 \strokec5  backgroundColor\cf8 \strokec8 :\cf5 \strokec5  \cf9 \strokec9 'rgba(15, 118, 110, 0.1)'\cf5 \cb1 \strokec5 \
-\cb3             \cf8 \strokec8 \},\{\cf5 \cb1 \strokec5 \
-\cb3                 label\cf8 \strokec8 :\cf5 \strokec5  \cf9 \strokec9 'Standard (OTC)'\cf8 \strokec8 ,\cf5 \strokec5  data\cf8 \strokec8 :\cf5 \strokec5  \cf8 \strokec8 [\cf13 \strokec13 20\cf8 \strokec8 ,\cf5 \strokec5  \cf13 \strokec13 95\cf8 \strokec8 ,\cf5 \strokec5  \cf13 \strokec13 50\cf8 \strokec8 ,\cf5 \strokec5  \cf13 \strokec13 95\cf8 \strokec8 ,\cf5 \strokec5  \cf13 \strokec13 40\cf8 \strokec8 ],\cf5 \strokec5  borderColor\cf8 \strokec8 :\cf5 \strokec5  \cf9 \strokec9 '#d97706'\cf8 \strokec8 ,\cf5 \strokec5  backgroundColor\cf8 \strokec8 :\cf5 \strokec5  \cf9 \strokec9 'rgba(217, 119, 6, 0.1)'\cf5 \cb1 \strokec5 \
-\cb3             \cf8 \strokec8 \}]\cf5 \cb1 \strokec5 \
-\cb3         \cf8 \strokec8 \},\cf5 \cb1 \strokec5 \
-\cb3         options\cf8 \strokec8 :\cf5 \strokec5  \cf8 \strokec8 \{\cf5 \strokec5  responsive\cf8 \strokec8 :\cf5 \strokec5  \cf11 \strokec11 true\cf8 \strokec8 ,\cf5 \strokec5  maintainAspectRatio\cf8 \strokec8 :\cf5 \strokec5  \cf11 \strokec11 false\cf8 \strokec8 ,\cf5 \strokec5  plugins\cf8 \strokec8 :\cf5 \strokec5  \cf8 \strokec8 \{\cf5 \strokec5  tooltip\cf8 \strokec8 :\cf5 \strokec5  tooltipConfig \cf8 \strokec8 \}\cf5 \strokec5  \cf8 \strokec8 \}\cf5 \cb1 \strokec5 \
-\cb3     \cf8 \strokec8 \});\cf5 \cb1 \strokec5 \
-\
-\cb3     \cf12 \strokec12 // Growth Bar\cf5 \cb1 \strokec5 \
-\cb3     \cf11 \strokec11 new\cf5 \strokec5  \cf14 \strokec14 Chart\cf8 \strokec8 (\cf5 \strokec5 document\cf8 \strokec8 .\cf5 \strokec5 getElementById\cf8 \strokec8 (\cf9 \strokec9 'chartNearTerm'\cf8 \strokec8 ).\cf5 \strokec5 getContext\cf8 \strokec8 (\cf9 \strokec9 '2d'\cf8 \strokec8 ),\cf5 \strokec5  \cf8 \strokec8 \{\cf5 \cb1 \strokec5 \
-\cb3         type\cf8 \strokec8 :\cf5 \strokec5  \cf9 \strokec9 'bar'\cf8 \strokec8 ,\cf5 \cb1 \strokec5 \
-\cb3         data\cf8 \strokec8 :\cf5 \strokec5  \cf8 \strokec8 \{\cf5 \cb1 \strokec5 \
-\cb3             labels\cf8 \strokec8 :\cf5 \strokec5  \cf8 \strokec8 [\cf9 \strokec9 'Launch'\cf8 \strokec8 ,\cf5 \strokec5  \cf9 \strokec9 'Today'\cf8 \strokec8 ,\cf5 \strokec5  \cf9 \strokec9 '+6 Months'\cf8 \strokec8 ,\cf5 \strokec5  \cf9 \strokec9 '+12 Months'\cf8 \strokec8 ],\cf5 \cb1 \strokec5 \
-\cb3             datasets\cf8 \strokec8 :\cf5 \strokec5  \cf8 \strokec8 [\{\cf5 \strokec5  label\cf8 \strokec8 :\cf5 \strokec5  \cf9 \strokec9 'Commercial Access %'\cf8 \strokec8 ,\cf5 \strokec5  data\cf8 \strokec8 :\cf5 \strokec5  \cf8 \strokec8 [\cf13 \strokec13 15\cf8 \strokec8 ,\cf5 \strokec5  \cf13 \strokec13 65\cf8 \strokec8 ,\cf5 \strokec5  \cf13 \strokec13 80\cf8 \strokec8 ,\cf5 \strokec5  \cf13 \strokec13 85\cf8 \strokec8 ],\cf5 \strokec5  backgroundColor\cf8 \strokec8 :\cf5 \strokec5  \cf9 \strokec9 '#0f766e'\cf5 \strokec5  \cf8 \strokec8 \},\cf5 \cb1 \strokec5 \
-\cb3                        \cf8 \strokec8 \{\cf5 \strokec5  label\cf8 \strokec8 :\cf5 \strokec5  \cf9 \strokec9 'Medicare Part D %'\cf8 \strokec8 ,\cf5 \strokec5  data\cf8 \strokec8 :\cf5 \strokec5  \cf8 \strokec8 [\cf13 \strokec13 0\cf8 \strokec8 ,\cf5 \strokec5  \cf13 \strokec13 20\cf8 \strokec8 ,\cf5 \strokec5  \cf13 \strokec13 55\cf8 \strokec8 ,\cf5 \strokec5  \cf13 \strokec13 75\cf8 \strokec8 ],\cf5 \strokec5  backgroundColor\cf8 \strokec8 :\cf5 \strokec5  \cf9 \strokec9 '#d97706'\cf5 \strokec5  \cf8 \strokec8 \}]\cf5 \cb1 \strokec5 \
-\cb3         \cf8 \strokec8 \},\cf5 \cb1 \strokec5 \
-\cb3         options\cf8 \strokec8 :\cf5 \strokec5  \cf8 \strokec8 \{\cf5 \strokec5  responsive\cf8 \strokec8 :\cf5 \strokec5  \cf11 \strokec11 true\cf8 \strokec8 ,\cf5 \strokec5  maintainAspectRatio\cf8 \strokec8 :\cf5 \strokec5  \cf11 \strokec11 false\cf8 \strokec8 ,\cf5 \strokec5  scales\cf8 \strokec8 :\cf5 \strokec5  \cf8 \strokec8 \{\cf5 \strokec5  y\cf8 \strokec8 :\cf5 \strokec5  \cf8 \strokec8 \{\cf5 \strokec5  max\cf8 \strokec8 :\cf5 \strokec5  \cf13 \strokec13 100\cf5 \strokec5  \cf8 \strokec8 \}\cf5 \strokec5  \cf8 \strokec8 \},\cf5 \strokec5  plugins\cf8 \strokec8 :\cf5 \strokec5  \cf8 \strokec8 \{\cf5 \strokec5  tooltip\cf8 \strokec8 :\cf5 \strokec5  tooltipConfig \cf8 \strokec8 \}\cf5 \strokec5  \cf8 \strokec8 \}\cf5 \cb1 \strokec5 \
-\cb3     \cf8 \strokec8 \});\cf5 \cb1 \strokec5 \
-\cf8 \cb3 \strokec8 \};\cf5 \cb1 \strokec5 \
-\cf6 \cb3 \strokec6 </\cf2 \strokec2 script\cf6 \strokec6 >\cf5 \cb1 \strokec5 \
-\cf6 \cb3 \strokec6 </\cf2 \strokec2 body\cf6 \strokec6 >\cf5 \cb1 \strokec5 \
-\cf6 \cb3 \strokec6 </\cf2 \strokec2 html\cf6 \strokec6 >\cf5 \cb1 \strokec5 \
+<!-- Chosen Palette: Professional Warm Neutrals (Stone) with Deep Teal and Amber accents -->
+<!-- Application Structure Plan: A high-impact executive dashboard. It uses a "Pillar" navigation system (Basics, Threats, Near-Term, Long-Term) to make dense strategy data digestible. The user flow is designed to answer "Where are we?", "What blocks us?", and "How do we win?". -->
+<!-- Visualization & Content Choices: 
+     1. Market Share -> Doughnut (Chart.js) -> Shows untapped potential.
+     2. Competitive Moat -> Radar (Chart.js) -> Visualizes product superiority vs. clinical inertia.
+     3. Payer Access -> Bar (Chart.js) -> Tracks the 18-month commercial ramp.
+     4. Pipeline -> Interactive Grid (HTML/JS) -> Explains lifecycle expansion.
+     NO SVG or Mermaid used. -->
+<!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+
+<header class="bg-white border-b border-stone-200 sticky top-0 z-50">
+    <div class="max-w-6xl mx-auto px-6 py-4 flex flex-col md:flex-row md:items-center justify-between">
+        <div>
+            <h1 class="text-2xl font-black text-stone-900 tracking-tight">TARSUS <span class="text-teal-700">STRATEGY</span></h1>
+            <p class="text-stone-500 text-xs font-bold uppercase tracking-widest">Confidential Executive Briefing</p>
+        </div>
+        <nav class="flex space-x-6 mt-4 md:mt-0 overflow-x-auto pb-2 md:pb-0">
+            <button onclick="navTo('basics')" id="btn-basics" class="tab-btn tab-active text-sm uppercase tracking-tighter px-1">Market</button>
+            <button onclick="navTo('threats')" id="btn-threats" class="tab-btn text-sm uppercase tracking-tighter px-1">Threats</button>
+            <button onclick="navTo('nearterm')" id="btn-nearterm" class="tab-btn text-sm uppercase tracking-tighter px-1">Growth (12-18m)</button>
+            <button onclick="navTo('longterm')" id="btn-longterm" class="tab-btn text-sm uppercase tracking-tighter px-1">Pipeline (2y+)</button>
+        </nav>
+    </div>
+</header>
+
+<main class="flex-grow max-w-6xl mx-auto w-full p-6">
+
+    <section id="sec-basics" class="content-view animate-view">
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            <div class="lg:col-span-1 space-y-6">
+                <div class="bg-teal-700 text-white p-8 rounded-2xl shadow-xl">
+                    <h2 class="text-lg font-bold opacity-80 uppercase mb-2">The core opportunity</h2>
+                    <p class="text-3xl font-black leading-tight">Converting clinical inertia into a $1B+ category.</p>
+                    <p class="mt-4 text-teal-100 text-sm leading-relaxed">Tarsus owns a first-mover monopoly in Demodex Blepharitis (DB). Strategy hinges on shifting 25M patients from "baby shampoo" to XDEMVY.</p>
+                </div>
+                <div class="bg-white p-6 rounded-2xl border border-stone-200">
+                    <p class="text-stone-400 text-xs font-bold uppercase">US Market Size</p>
+                    <p class="text-4xl font-black text-stone-800">25M</p>
+                    <p class="text-sm text-stone-500">Patients with DB</p>
+                </div>
+            </div>
+            <div class="lg:col-span-2 bg-white p-8 rounded-2xl border border-stone-200">
+                <h3 class="font-bold text-stone-800 mb-6">Market Penetration vs. Untapped Potential</h3>
+                <div class="chart-container">
+                    <canvas id="chartBasics"></canvas>
+                </div>
+                <p class="mt-6 text-xs text-stone-400 italic text-center">Note: 90%+ of the market remains undiagnosed or using ineffective OTC treatments.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="sec-threats" class="content-view hidden animate-view">
+        <div class="mb-10 text-center max-w-2xl mx-auto">
+            <h2 class="text-3xl font-black text-stone-900 mb-4">Strategic Moats & Vulnerabilities</h2>
+            <p class="text-stone-500">The biggest threat is not a competitor drug—it is the status quo. We are fighting the "Good Enough" mindset of Eye Care Professionals (ECPs).</p>
+        </div>
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
+            <div class="chart-container">
+                <canvas id="chartThreats"></canvas>
+            </div>
+            <div class="space-y-4">
+                <div class="p-5 bg-white rounded-xl border-l-4 border-amber-600 shadow-sm">
+                    <h4 class="font-bold text-stone-800">Payer Friction</h4>
+                    <p class="text-sm text-stone-600 mt-1">Medicare Part D coverage lags commercial, leading to high GtN (Gross-to-Net) compression in early launch years.</p>
+                </div>
+                <div class="p-5 bg-white rounded-xl border-l-4 border-stone-800 shadow-sm">
+                    <h4 class="font-bold text-stone-800">Diagnostic Gap</h4>
+                    <p class="text-sm text-stone-600 mt-1">ECPs often treat "dry eye" generally rather than looking for collarettes (mites), leading to XDEMVY being a 2nd or 3rd line choice.</p>
+                </div>
+                <div class="p-5 bg-white rounded-xl border-l-4 border-teal-700 shadow-sm">
+                    <h4 class="font-bold text-stone-800">Compliance & Recurrence</h4>
+                    <p class="text-sm text-stone-600 mt-1">Patients stopping the 6-week drop regimen early could lead to suboptimal outcomes and perceived lack of efficacy.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="sec-nearterm" class="content-view hidden animate-view">
+        <div class="bg-white p-8 rounded-2xl border border-stone-200 mb-8">
+            <h3 class="text-xl font-bold text-stone-900 mb-2">12-18 Month Growth Catalyst: Market Access</h3>
+            <p class="text-stone-500 text-sm mb-8">Success is measured by "The Three As": Awareness, Access, and Adoption. Our primary KPI is Medicare Part D expansion.</p>
+            <div class="chart-container">
+                <canvas id="chartNearTerm"></canvas>
+            </div>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div class="p-6 bg-stone-100 rounded-xl">
+                <p class="font-bold text-teal-800">DTC Activation</p>
+                <p class="text-xs text-stone-600 mt-2">Scaling "Look at the Lids" to drive patients into clinics asking for XDEMVY by name.</p>
+            </div>
+            <div class="p-6 bg-stone-100 rounded-xl">
+                <p class="font-bold text-teal-800">Sales Force Density</p>
+                <p class="text-xs text-stone-600 mt-2">Targeting high-volume Optometrists who currently manage the majority of DB patients.</p>
+            </div>
+            <div class="p-6 bg-stone-100 rounded-xl">
+                <p class="font-bold text-teal-800">Price Integrity</p>
+                <p class="text-xs text-stone-600 mt-2">Reducing reliance on co-pay cards as commercial coverage hits 80%+ levels.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="sec-longterm" class="content-view hidden animate-view">
+        <div class="mb-10">
+            <h2 class="text-2xl font-bold text-stone-900">Pipeline Lifecycle (2-4 Years)</h2>
+            <p class="text-stone-500 text-sm">Beyond DB: Leveraging lotilaner for multi-therapeutic leadership.</p>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div class="p-6 bg-white border border-stone-200 rounded-2xl card-hover" onclick="showPipe('tp03')">
+                <span class="text-xs font-bold bg-teal-100 text-teal-800 px-2 py-1 rounded">PHASE 3</span>
+                <h4 class="text-xl font-bold mt-2">TP-03 for MGD</h4>
+                <p class="text-sm text-stone-500 mt-1">Meibomian Gland Dysfunction expansion.</p>
+            </div>
+            <div class="p-6 bg-white border border-stone-200 rounded-2xl card-hover" onclick="showPipe('tp04')">
+                <span class="text-xs font-bold bg-amber-100 text-amber-800 px-2 py-1 rounded">PHASE 2</span>
+                <h4 class="text-xl font-bold mt-2">TP-04 for Rosacea</h4>
+                <p class="text-sm text-stone-500 mt-1">Moving into the Dermatology space.</p>
+            </div>
+            <div class="p-6 bg-white border border-stone-200 rounded-2xl card-hover" onclick="showPipe('tp05')">
+                <span class="text-xs font-bold bg-stone-200 text-stone-800 px-2 py-1 rounded">EARLY</span>
+                <h4 class="text-xl font-bold mt-2">TP-05 for Lyme</h4>
+                <p class="text-sm text-stone-500 mt-1">Oral prophylaxis for Lyme disease.</p>
+            </div>
+            <div id="pipe-detail" class="p-6 bg-stone-900 text-white rounded-2xl flex flex-col justify-center">
+                <p id="pipe-title" class="font-bold text-lg">Select a pipeline asset</p>
+                <p id="pipe-desc" class="text-stone-400 text-sm mt-2">Click a card to see the strategic rationale.</p>
+            </div>
+        </div>
+    </section>
+
+</main>
+
+<footer class="p-8 text-center text-stone-400 text-xs border-t border-stone-100">
+    <p>&copy; 2024 Strategy Dossier | Generated for Interview Context</p>
+</footer>
+
+<script>
+const pipelineData = {
+    tp03: { title: "TP-03: MGD expansion", desc: "Highest strategic synergy. Uses existing sales force to double the addressable market within eye care." },
+    tp04: { title: "TP-04: Rosacea", desc: "A pivot into Dermatology. Will require a partner or a new specialized sales network." },
+    tp05: { title: "TP-05: Lyme Disease", desc: "A high-risk, high-reward systemic play. Targets a massive unmet need in primary care." }
+};
+
+const labelsWrap = (lbl) => lbl.length > 16 ? [lbl.slice(0, 16), lbl.slice(16)] : lbl;
+
+const tooltipConfig = {
+    callbacks: {
+        title: (items) => {
+            const label = items[0].chart.data.labels[items[0].dataIndex];
+            return Array.isArray(label) ? label.join(' ') : label;
+        }
+    }
+};
+
+function navTo(id) {
+    document.querySelectorAll('.content-view').forEach(v => v.classList.add('hidden'));
+    document.getElementById('sec-' + id).classList.remove('hidden');
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('tab-active'));
+    document.getElementById('btn-' + id).classList.add('tab-active');
 }
+
+function showPipe(id) {
+    const data = pipelineData[id];
+    document.getElementById('pipe-title').innerText = data.title;
+    document.getElementById('pipe-desc').innerText = data.desc;
+}
+
+window.onload = () => {
+    // Market Chart
+    new Chart(document.getElementById('chartBasics').getContext('2d'), {
+        type: 'doughnut',
+        data: {
+            labels: ['Untreated / Miscat.', 'Lid Hygiene (OTC)', 'XDEMVY (Rx)'],
+            datasets: [{ data: [75, 23, 2], backgroundColor: ['#f5f5f4', '#d97706', '#0f766e'], borderWidth: 0 }]
+        },
+        options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'bottom' }, tooltip: tooltipConfig } }
+    });
+
+    // Threats Radar
+    new Chart(document.getElementById('chartThreats').getContext('2d'), {
+        type: 'radar',
+        data: {
+            labels: ['Efficacy', 'Safety', 'Convenience', 'Access', 'Awareness'],
+            datasets: [{
+                label: 'XDEMVY', data: [95, 90, 80, 55, 60], borderColor: '#0f766e', backgroundColor: 'rgba(15, 118, 110, 0.1)'
+            },{
+                label: 'Standard (OTC)', data: [20, 95, 50, 95, 40], borderColor: '#d97706', backgroundColor: 'rgba(217, 119, 6, 0.1)'
+            }]
+        },
+        options: { responsive: true, maintainAspectRatio: false, plugins: { tooltip: tooltipConfig } }
+    });
+
+    // Growth Bar
+    new Chart(document.getElementById('chartNearTerm').getContext('2d'), {
+        type: 'bar',
+        data: {
+            labels: ['Launch', 'Today', '+6 Months', '+12 Months'],
+            datasets: [{ label: 'Commercial Access %', data: [15, 65, 80, 85], backgroundColor: '#0f766e' },
+                       { label: 'Medicare Part D %', data: [0, 20, 55, 75], backgroundColor: '#d97706' }]
+        },
+        options: { responsive: true, maintainAspectRatio: false, scales: { y: { max: 100 } }, plugins: { tooltip: tooltipConfig } }
+    });
+};
+</script>
+</body>
+</html>
