@@ -1,226 +1,578 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Tarsus Strategy: Executive Briefing</title>
-<script src="https://cdn.tailwindcss.com"></script>
-<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-<style>
-:root { --teal-700: #0f766e; --amber-600: #d97706; --stone-100: #f5f5f4; --stone-800: #292524; }
-body { background-color: #fafaf9; color: var(--stone-800); font-family: 'Inter', system-ui, -apple-system, sans-serif; }
-.chart-container { position: relative; width: 100%; max-width: 800px; margin: auto; height: 350px; }
-.tab-active { border-bottom: 3px solid var(--teal-700); color: var(--teal-700); font-weight: 700; }
-.card-hover { transition: all 0.2s ease; cursor: pointer; border: 1px solid #e7e5e4; }
-.card-hover:hover { transform: translateY(-3px); box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1); border-color: var(--teal-700); }
-@keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
-.animate-view { animation: fadeIn 0.4s ease-out forwards; }
-</style>
-</head>
-<body class="min-h-screen flex flex-col">
+import React, { useState } from 'react';
+import { 
+  BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, LineChart, Line, AreaChart, Area,
+  PieChart, Pie, Cell, ComposedChart
+} from 'recharts';
+import { 
+  Shield, Zap, Target, Activity, Microscope, Globe, FileText, 
+  TrendingUp, Layers, Users, ChevronRight, Menu, X, Info, AlertTriangle, 
+  Smartphone, CheckCircle, ArrowUpRight, DollarSign, Cpu, Code, Bookmark, MousePointer2, Briefcase, ExternalLink,
+  Stethoscope, Rocket, Eye, Search, BrainCircuit, Skull, Warehouse, Gavel, HeartHandshake, Camera, MonitorDot,
+  ShieldCheck, MapPin, Bug, Radar, Construction, ZapOff, Scale, UserCheck, Flame, Network, Lock, KeyRound, LogOut
+} from 'lucide-react';
 
-<!-- Chosen Palette: Professional Warm Neutrals (Stone) with Deep Teal and Amber accents -->
-<!-- Application Structure Plan: A high-impact executive dashboard. It uses a "Pillar" navigation system (Basics, Threats, Near-Term, Long-Term) to make dense strategy data digestible. The user flow is designed to answer "Where are we?", "What blocks us?", and "How do we win?". -->
-<!-- Visualization & Content Choices: 
-     1. Market Share -> Doughnut (Chart.js) -> Shows untapped potential.
-     2. Competitive Moat -> Radar (Chart.js) -> Visualizes product superiority vs. clinical inertia.
-     3. Payer Access -> Bar (Chart.js) -> Tracks the 18-month commercial ramp.
-     4. Pipeline -> Interactive Grid (HTML/JS) -> Explains lifecycle expansion.
-     NO SVG or Mermaid used. -->
-<!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+// --- STRATEGIC DATA CONSTANTS ---
+const FINANCIAL_DATA = [
+  { year: '2024', sales: 150, opEx: 280, net: -130 },
+  { year: '2025', sales: 451, opEx: 340, net: -111 },
+  { year: '2026E', sales: 700, opEx: 390, net: 20 },
+  { year: '2027E', sales: 950, opEx: 420, net: 180 },
+  { year: '2028E', sales: 1300, opEx: 450, net: 450 },
+];
 
-<header class="bg-white border-b border-stone-200 sticky top-0 z-50">
-    <div class="max-w-6xl mx-auto px-6 py-4 flex flex-col md:flex-row md:items-center justify-between">
-        <div>
-            <h1 class="text-2xl font-black text-stone-900 tracking-tight">TARSUS <span class="text-teal-700">STRATEGY</span></h1>
-            <p class="text-stone-500 text-xs font-bold uppercase tracking-widest">Confidential Executive Briefing</p>
+const ADOPTION_TREND_DATA = [
+  { year: '2024', depth: 15 },
+  { year: '2025', depth: 38 },
+  { year: '2026E', depth: 62 },
+  { year: '2027E', depth: 78 },
+  { year: '2028E', depth: 85 },
+];
+
+const ADOPTION_METRIC = {
+  current: "62%",
+  target: "85%",
+  logic: "Success is defined by the implementation of universal eyelid screening for every patient over the age of 40. Strategy focuses on moving prescribers from trial to clinical habit."
+};
+
+const PAYER_MIX_DATA = [
+  { name: 'Medicare Part D', value: 40, color: '#312e81' },
+  { name: 'Commercial', value: 45, color: '#1e1b4b' },
+  { name: 'Medicaid', value: 10, color: '#4338ca' },
+  { name: 'Other', value: 5, color: '#6366f1' },
+];
+
+const CONVERSION_FUNNEL = [
+  { step: 'Visible Disease', value: 100, actual: '100%', proposal: 'DeepLid Automation', icon: Zap, drillKey: 'ai', desc: 'Native hardware detection via Zeiss/Alcon to identify eyelid reservoirs.' },
+  { step: 'Diagnosis Rate', value: 58, actual: '58%', proposal: 'Titan Data Leverage', icon: Flame, drillKey: 'titan', desc: 'Weaponizing failure data to invalidate mechanical hygiene rituals.' },
+  { step: 'Prescription Intent', value: 46, actual: '46%', proposal: 'IRA Access Model', icon: ShieldCheck, drillKey: 'ira_pricing', desc: 'Utilizing federal senior cost caps to remove pharmacy friction.' },
+  { step: 'Realized Fill', value: 38, actual: '38%', label: 'Revenue Floor', proposal: null, icon: CheckCircle },
+];
+
+const RESEARCH_AGENDA = [
+  { area: 'ECP Qualitative', focus: 'The Hygiene Barrier', id: 'intel_ecp_qual', use: 'Message Pivot' },
+  { area: 'Patient Journey', focus: 'Cost Abandonment', id: 'intel_pt_journey', use: 'Access Hedge' },
+  { area: 'ECP Quantitative', focus: 'NPI-Level Deep Habit', id: 'intel_ecp_quant', use: 'Depth Alpha' },
+  { area: 'Message Testing', focus: 'Action vs Awareness', id: 'intel_msg_test', use: 'Conversion Efficiency' },
+];
+
+const TECH_SPECS = {
+  ai: {
+    title: "DeepLid: AI Hardware Integration",
+    version: "Strategic Mandate: Diagnostic Gateway Dominance",
+    details: [{ label: "Alliance Target", value: "Zeiss / Alcon / Topcon" }, { label: "Hardware Hub", value: "Native Slit-Lamp Plugin" }],
+    logic: "Establishing a hardware-first diagnostic moat. Beyond closing the gap for XDEMVY, DeepLid identifies the eyelid as the primary high-density reservoir for mites—positioning the infestation as the trigger for facial Rosacea referrals before skin symptoms manifest."
+  },
+  titan: {
+    title: "The Titan Dataset: Invalidation of Hygiene",
+    version: "Clinical Weaponization",
+    details: [{ label: "Wipe Failure", value: "60% Failed Clearance" }, { label: "Clinical Goal", value: "Eradication Standard" }],
+    logic: "Proof that mechanical wipes fail to clear mites in 60% of cases invalidates surface cleaning as a legitimate treatment option. Messaging must force a shift to pharmacological eradication as the only ethical clinical choice."
+  },
+  ira_pricing: {
+    title: "Medicare Access: Adherence Safety Net",
+    version: "Value-Based Defense",
+    details: [{ label: "Senior OOP Cap", value: "$2,000 Annual Max" }, { label: "Patient Cost", value: "$0 (Post-Cap)" }],
+    logic: "Once the $2,000 annual senior cap is met, XDEMVY becomes free for the patient. A proactive strategy early in the year creates an impenetrable economic barrier against generic switch attempts later in the lifecycle."
+  },
+  regulatory_risk: {
+    title: "Regulatory Defense: July 2027 Window",
+    version: "Intellectual Property Battleground",
+    details: [{ label: "Filing Window", value: "July 2027 NCE-1" }, { label: "Defense type", value: "Method-of-Use Thicketing" }],
+    logic: "NCE-1 Battleground: Investing in Method-of-Use patent layering resilient to modern FTC challenges. Protecting the 30-month generic stay is the absolute floor for the franchise through 2038."
+  },
+  supply_risk: {
+    title: "Supply Resilience: Tech-Transfer Bridge",
+    version: "Geopolitical Resilience",
+    details: [{ label: "Reserve Goal", value: "9-Month Finished Goods" }, { label: "Validation Time", value: "6-12 Months" }],
+    logic: "Maintain a permanent 9-month inventory floor. This acts as the bridge required to validate synthesis at redundant Western CDMO hubs (North America or Europe) should primary APAC supply lines fail."
+  },
+  category_masking: {
+    title: "Strategic Threat: Category Masking",
+    version: "Diagnostic Trail Protection",
+    details: [{ label: "Threat Class", value: "Surface Lubricants" }, { label: "Impact", value: "Symptomatic Cooling" }],
+    logic: "Symptomatic lubricants manage surface discomfort without addressing the vector. This cools the diagnostic trail and masks underlying infestation. Mandate lid screening before any surface management prescription."
+  },
+  threat_cream: {
+    title: "Threat: Topical BD Cream Entrants",
+    version: "Molecular Sequestration vs Surface Washout",
+    details: [{ label: "Competitive LogP", value: "Low / Surface Only" }, { label: "XDEMVY LogP", value: "5.3 (High Sequestration)" }],
+    logic: "Topical surface creams are subject to constant washout. Lotilaner's LogP of 5.3 enables the molecule to sequester deep within meibomian glands and follicles where parasites reside, providing a persistent 6-week course."
+  },
+  threat_glaukos: {
+    title: "Threat: Glaukos (Episys/iDose)",
+    version: "Pharmacological vs Procedural",
+    details: [{ label: "Doctor Friction", value: "Chair-Time Intensive" }, { label: "Economic Fit", value: "Scalable Prescription Model" }],
+    logic: "Procedural entrants are limited by doctor chair-time and clinic throughput. XDEMVY offers a scalable pharmacological standard for a recurring biological mite population that procedures struggle to address efficiently."
+  },
+  intel_ecp_qual: {
+    title: "ECP Intelligence: The Hygiene Barrier",
+    version: "Qualitative Audit Results",
+    details: [{ label: "Prescriber Trap", value: "The 'Good Enough' Trap" }, { label: "Message Pivot", value: "Cost of Treatment Failure" }],
+    logic: "Audit confirms doctors default to mechanical wipes. Messaging must pivot to 'The Cost of Treatment Failure' to invalidate hygiene as an ineffective ritual."
+  },
+  intel_pt_journey: {
+    title: "Patient Journey: Access Friction",
+    version: "Adjudication Analysis",
+    details: [{ label: "Leakage point", value: "Pharmacy Adjudication" }, { label: "Action", value: "Value Anchoring DTC" }],
+    logic: "Intelligence identifies script leakage during the adjudication window. DTC campaigns must anchor the 'Medical Eradication' narrative before the patient reaches the pharmacy counter to protect realized fills."
+  },
+  intel_ecp_quant: {
+    title: "Quantitative Monitoring: Tipping Point Alpha",
+    version: "Adoption Habitation Metric",
+    details: [{ label: "Threshold", value: "5+ Scripts Per Month" }, { label: "Strategy", value: "Depth over Acquisition" }],
+    logic: "Data confirms an inflection point at 5 scripts per month where ECPs move from trial to clinical habit. Redeploy resources to focus exclusively on moving mid-decile prescribers to this depth threshold."
+  },
+  intel_msg_test: {
+    title: "Message testing Efficiency",
+    version: "Lift Analysis",
+    details: [{ label: "Winner", value: "'Biological Eradication'" }, { label: "lift", value: "+22% Higher intent" }],
+    logic: "Messaging focused on 'Biological Eradication' generates 22% higher script intent compared to 'Hygiene' language, which signals low clinical stakes."
+  },
+  tp05_vector: {
+    title: "TP-05: Vector Authority & Risk Intelligence",
+    version: "Global Risk Surveillance",
+    details: [{ label: "Platform", value: "Real-time Vector Radar" }, { label: "objective", value: "Market Urgency Driver" }],
+    logic: "Establish Tarsus as the global authority on vector management. Real-time surveillance visualizes the 300% explosion of tick ranges, creating a non-discretionary diagnostic trigger for prophylaxis."
+  },
+  tp05_shield: {
+    title: "TP-05: Familial Shield Positioning",
+    version: "The Internal Forcefield",
+    details: [{ label: "Target Profile", value: "High-Risk Families" }, { label: "Channel", value: "High-Intent DTC Pull" }],
+    logic: "Position TP-05 as the 'Internal Forcefield.' Systemic, persistent internal protection from the inside out, shifting value from managing a bite to preventing the vector before it enters the bloodstream."
+  },
+  tp05_b2b: {
+    title: "TP-05: B2B Occupational Integration",
+    version: "Corporate Safety Mandate",
+    details: [{ label: "buyers", value: "Utilities / Forestry / Agri" }, { label: "contract", value: "Institutional PPE Supply" }],
+    logic: "Establish a high-volume business-to-business channel by classifying TP-05 as 'Occupational PPE.' Mitigate corporate worker compensation claims for chronic Lyme disease through mandatory prophylaxis."
+  },
+  tp05_endemic: {
+    title: "TP-05: Endemic Deployment Strategy",
+    version: "Geographic Explosion Capture",
+    details: [{ label: "Target Corridors", value: "Midwest / South / NE" }, { label: "TAM", value: "45M Outdoor-Active lives" }],
+    logic: "Phased deployment prioritizing high-growth zones where tick ranges have expanded by 300%. Saturate markets early to define the local clinical Standard of Care."
+  },
+  tp05_logistics: {
+    title: "TP-05: Scalable Logistics Leverage",
+    version: "Zero-Latency Breakout",
+    details: [{ label: "Supply hub", value: "Unified Tarsus Hub" }, { label: "Status", value: "Redundancy Validated" }],
+    logic: "Leverage existing XDEMVY supply hubs and distribution rails. Decouple breakout from traditional supply bottlenecks by utilizing Western CDMO validation established for the ocular franchise."
+  },
+  surgical: {
+    title: "Surgical Mandate: Outcome Insurance",
+    version: "Clinical Habitation",
+    details: [{ label: "Target", value: "Premium IOL MDs" }, { label: "Interval", value: "42-Day LID-PREP" }],
+    logic: "Mandating XDEMVY as pre-operative outcome insurance. Clinical collarettes distort topographical measurements. Ensuring a clean surface is the only way to guarantee premium visual outcomes."
+  },
+  mgd: {
+    title: "Glandular Overlap Adjacency",
+    version: "Biology of Adjacency",
+    details: [{ label: "MGD Correlation", value: "80% of patients" }, { label: "Mechanism", value: "Gland Blockage" }],
+    logic: "Mites physically migrate into meibomian glands. Successful dry eye management requires biological eradication of the parasitic vector as the foundational step."
+  }
+};
+
+const Card = ({ children, className = "", onClick }) => (
+  <div 
+    onClick={onClick}
+    className={`bg-white rounded-xl border border-slate-200 shadow-sm transition-all duration-300 group ${
+      onClick ? 'cursor-pointer active:scale-[0.985] hover:border-indigo-400 hover:shadow-lg' : ''
+    } ${className}`}
+  >
+    {children}
+  </div>
+);
+
+const Badge = ({ children, color = "indigo" }) => {
+  const styles = {
+    indigo: "bg-indigo-50 text-indigo-700 border-indigo-100",
+    emerald: "bg-emerald-50 text-emerald-700 border-emerald-100",
+    amber: "bg-amber-50 text-amber-700 border-amber-100",
+    rose: "bg-rose-50 text-rose-700 border-rose-100",
+    slate: "bg-slate-100 text-slate-700 border-slate-200",
+    blue: "bg-blue-50 text-blue-700 border-blue-100",
+  };
+  return (
+    <span className={`px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider border ${styles[color]}`}>
+      {children}
+    </span>
+  );
+};
+
+const Modal = ({ isOpen, onClose, data }) => {
+  if (!isOpen || !data) return null;
+  return (
+    <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-slate-900/70 backdrop-blur-sm">
+      <div className="bg-white rounded-2xl w-full max-w-2xl shadow-2xl border border-slate-200 overflow-hidden animate-in zoom-in-95 duration-200">
+        <div className="px-8 py-5 border-b border-slate-100 flex justify-between items-center bg-slate-50/50">
+          <div>
+            <h3 className="text-base font-bold text-slate-900 uppercase tracking-widest">{data.title}</h3>
+          </div>
+          <button onClick={onClose} className="p-1 hover:bg-slate-200 rounded-full transition-all text-slate-400 focus:outline-none"><X size={22}/></button>
         </div>
-        <nav class="flex space-x-6 mt-4 md:mt-0 overflow-x-auto pb-2 md:pb-0">
-            <button onclick="navTo('basics')" id="btn-basics" class="tab-btn tab-active text-sm uppercase tracking-tighter px-1">Market</button>
-            <button onclick="navTo('threats')" id="btn-threats" class="tab-btn text-sm uppercase tracking-tighter px-1">Threats</button>
-            <button onclick="navTo('nearterm')" id="btn-nearterm" class="tab-btn text-sm uppercase tracking-tighter px-1">Growth (12-18m)</button>
-            <button onclick="navTo('longterm')" id="btn-longterm" class="tab-btn text-sm uppercase tracking-tighter px-1">Pipeline (2y+)</button>
-        </nav>
+        <div className="p-8 max-h-[70vh] overflow-y-auto scrollbar-hide">
+          <div className="grid grid-cols-2 gap-5 mb-8">
+            {data.details.map((d, i) => (
+              <div key={i} className="bg-slate-50 p-4 rounded-xl border border-slate-100">
+                <p className="text-[10px] font-bold text-slate-400 uppercase mb-1">{d.label}</p>
+                <p className="text-base font-semibold text-slate-800">{d.value}</p>
+              </div>
+            ))}
+          </div>
+          <div className="p-6 bg-indigo-50/50 rounded-xl border border-indigo-100 shadow-sm">
+            <p className="text-[10px] font-bold text-indigo-700 uppercase mb-3 flex items-center gap-2"><Bookmark size={14}/> Strategic Mandate</p>
+            <p className="text-sm text-slate-700 leading-relaxed font-medium">{data.logic}</p>
+          </div>
+        </div>
+        <div className="px-8 py-5 bg-slate-50/80 border-t border-slate-100 flex justify-center">
+          <button onClick={onClose} className="px-12 py-2.5 bg-slate-900 text-white rounded-full text-xs font-bold uppercase tracking-widest hover:bg-indigo-600 transition-all shadow-md active:scale-95">Dismiss Analysis</button>
+        </div>
+      </div>
     </div>
-</header>
-
-<main class="flex-grow max-w-6xl mx-auto w-full p-6">
-
-    <section id="sec-basics" class="content-view animate-view">
-        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
-            <div class="lg:col-span-1 space-y-6">
-                <div class="bg-teal-700 text-white p-8 rounded-2xl shadow-xl">
-                    <h2 class="text-lg font-bold opacity-80 uppercase mb-2">The core opportunity</h2>
-                    <p class="text-3xl font-black leading-tight">Converting clinical inertia into a $1B+ category.</p>
-                    <p class="mt-4 text-teal-100 text-sm leading-relaxed">Tarsus owns a first-mover monopoly in Demodex Blepharitis (DB). Strategy hinges on shifting 25M patients from "baby shampoo" to XDEMVY.</p>
-                </div>
-                <div class="bg-white p-6 rounded-2xl border border-stone-200">
-                    <p class="text-stone-400 text-xs font-bold uppercase">US Market Size</p>
-                    <p class="text-4xl font-black text-stone-800">25M</p>
-                    <p class="text-sm text-stone-500">Patients with DB</p>
-                </div>
-            </div>
-            <div class="lg:col-span-2 bg-white p-8 rounded-2xl border border-stone-200">
-                <h3 class="font-bold text-stone-800 mb-6">Market Penetration vs. Untapped Potential</h3>
-                <div class="chart-container">
-                    <canvas id="chartBasics"></canvas>
-                </div>
-                <p class="mt-6 text-xs text-stone-400 italic text-center">Note: 90%+ of the market remains undiagnosed or using ineffective OTC treatments.</p>
-            </div>
-        </div>
-    </section>
-
-    <section id="sec-threats" class="content-view hidden animate-view">
-        <div class="mb-10 text-center max-w-2xl mx-auto">
-            <h2 class="text-3xl font-black text-stone-900 mb-4">Strategic Moats & Vulnerabilities</h2>
-            <p class="text-stone-500">The biggest threat is not a competitor drug—it is the status quo. We are fighting the "Good Enough" mindset of Eye Care Professionals (ECPs).</p>
-        </div>
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
-            <div class="chart-container">
-                <canvas id="chartThreats"></canvas>
-            </div>
-            <div class="space-y-4">
-                <div class="p-5 bg-white rounded-xl border-l-4 border-amber-600 shadow-sm">
-                    <h4 class="font-bold text-stone-800">Payer Friction</h4>
-                    <p class="text-sm text-stone-600 mt-1">Medicare Part D coverage lags commercial, leading to high GtN (Gross-to-Net) compression in early launch years.</p>
-                </div>
-                <div class="p-5 bg-white rounded-xl border-l-4 border-stone-800 shadow-sm">
-                    <h4 class="font-bold text-stone-800">Diagnostic Gap</h4>
-                    <p class="text-sm text-stone-600 mt-1">ECPs often treat "dry eye" generally rather than looking for collarettes (mites), leading to XDEMVY being a 2nd or 3rd line choice.</p>
-                </div>
-                <div class="p-5 bg-white rounded-xl border-l-4 border-teal-700 shadow-sm">
-                    <h4 class="font-bold text-stone-800">Compliance & Recurrence</h4>
-                    <p class="text-sm text-stone-600 mt-1">Patients stopping the 6-week drop regimen early could lead to suboptimal outcomes and perceived lack of efficacy.</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <section id="sec-nearterm" class="content-view hidden animate-view">
-        <div class="bg-white p-8 rounded-2xl border border-stone-200 mb-8">
-            <h3 class="text-xl font-bold text-stone-900 mb-2">12-18 Month Growth Catalyst: Market Access</h3>
-            <p class="text-stone-500 text-sm mb-8">Success is measured by "The Three As": Awareness, Access, and Adoption. Our primary KPI is Medicare Part D expansion.</p>
-            <div class="chart-container">
-                <canvas id="chartNearTerm"></canvas>
-            </div>
-        </div>
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <div class="p-6 bg-stone-100 rounded-xl">
-                <p class="font-bold text-teal-800">DTC Activation</p>
-                <p class="text-xs text-stone-600 mt-2">Scaling "Look at the Lids" to drive patients into clinics asking for XDEMVY by name.</p>
-            </div>
-            <div class="p-6 bg-stone-100 rounded-xl">
-                <p class="font-bold text-teal-800">Sales Force Density</p>
-                <p class="text-xs text-stone-600 mt-2">Targeting high-volume Optometrists who currently manage the majority of DB patients.</p>
-            </div>
-            <div class="p-6 bg-stone-100 rounded-xl">
-                <p class="font-bold text-teal-800">Price Integrity</p>
-                <p class="text-xs text-stone-600 mt-2">Reducing reliance on co-pay cards as commercial coverage hits 80%+ levels.</p>
-            </div>
-        </div>
-    </section>
-
-    <section id="sec-longterm" class="content-view hidden animate-view">
-        <div class="mb-10">
-            <h2 class="text-2xl font-bold text-stone-900">Pipeline Lifecycle (2-4 Years)</h2>
-            <p class="text-stone-500 text-sm">Beyond DB: Leveraging lotilaner for multi-therapeutic leadership.</p>
-        </div>
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <div class="p-6 bg-white border border-stone-200 rounded-2xl card-hover" onclick="showPipe('tp03')">
-                <span class="text-xs font-bold bg-teal-100 text-teal-800 px-2 py-1 rounded">PHASE 3</span>
-                <h4 class="text-xl font-bold mt-2">TP-03 for MGD</h4>
-                <p class="text-sm text-stone-500 mt-1">Meibomian Gland Dysfunction expansion.</p>
-            </div>
-            <div class="p-6 bg-white border border-stone-200 rounded-2xl card-hover" onclick="showPipe('tp04')">
-                <span class="text-xs font-bold bg-amber-100 text-amber-800 px-2 py-1 rounded">PHASE 2</span>
-                <h4 class="text-xl font-bold mt-2">TP-04 for Rosacea</h4>
-                <p class="text-sm text-stone-500 mt-1">Moving into the Dermatology space.</p>
-            </div>
-            <div class="p-6 bg-white border border-stone-200 rounded-2xl card-hover" onclick="showPipe('tp05')">
-                <span class="text-xs font-bold bg-stone-200 text-stone-800 px-2 py-1 rounded">EARLY</span>
-                <h4 class="text-xl font-bold mt-2">TP-05 for Lyme</h4>
-                <p class="text-sm text-stone-500 mt-1">Oral prophylaxis for Lyme disease.</p>
-            </div>
-            <div id="pipe-detail" class="p-6 bg-stone-900 text-white rounded-2xl flex flex-col justify-center">
-                <p id="pipe-title" class="font-bold text-lg">Select a pipeline asset</p>
-                <p id="pipe-desc" class="text-stone-400 text-sm mt-2">Click a card to see the strategic rationale.</p>
-            </div>
-        </div>
-    </section>
-
-</main>
-
-<footer class="p-8 text-center text-stone-400 text-xs border-t border-stone-100">
-    <p>&copy; 2024 Strategy Dossier | Generated for Interview Context</p>
-</footer>
-
-<script>
-const pipelineData = {
-    tp03: { title: "TP-03: MGD expansion", desc: "Highest strategic synergy. Uses existing sales force to double the addressable market within eye care." },
-    tp04: { title: "TP-04: Rosacea", desc: "A pivot into Dermatology. Will require a partner or a new specialized sales network." },
-    tp05: { title: "TP-05: Lyme Disease", desc: "A high-risk, high-reward systemic play. Targets a massive unmet need in primary care." }
+  );
 };
 
-const labelsWrap = (lbl) => lbl.length > 16 ? [lbl.slice(0, 16), lbl.slice(16)] : lbl;
+const App = () => {
+  const [isAuthorized, setIsAuthorized] = useState(false);
+  const [accessCode, setAccessCode] = useState('');
+  const [authError, setAuthError] = useState(false);
+  const [activeTab, setActiveTab] = useState('overview');
+  const [selectedTech, setSelectedTech] = useState(null);
 
-const tooltipConfig = {
-    callbacks: {
-        title: (items) => {
-            const label = items[0].chart.data.labels[items[0].dataIndex];
-            return Array.isArray(label) ? label.join(' ') : label;
-        }
+  const handleAuth = (e) => {
+    e.preventDefault();
+    if (accessCode.toUpperCase() === 'TARSUS2026') {
+      setIsAuthorized(true);
+      setAuthError(false);
+    } else {
+      setAuthError(true);
+      setTimeout(() => setAuthError(false), 2000);
     }
+  };
+
+  if (!isAuthorized) {
+    return (
+      <div className="min-h-screen bg-slate-950 flex flex-col items-center justify-center p-6 font-sans">
+        <div className="w-full max-w-md animate-in fade-in zoom-in duration-700">
+          <div className="bg-slate-900 border border-slate-800 p-10 rounded-3xl shadow-2xl text-center space-y-8">
+            <div className="flex justify-center">
+              <div className="w-16 h-16 bg-indigo-600 rounded-2xl flex items-center justify-center text-white shadow-lg shadow-indigo-500/20">
+                <Shield size={32} />
+              </div>
+            </div>
+            <div className="space-y-2">
+              <h1 className="text-2xl font-black text-white tracking-tighter uppercase">Tarsus.Executive</h1>
+              <p className="text-slate-400 text-xs font-bold uppercase tracking-widest">Board Access Protocol Restricted</p>
+            </div>
+            <form onSubmit={handleAuth} className="space-y-4">
+              <div className="relative group">
+                <KeyRound size={18} className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-500 group-focus-within:text-indigo-500 transition-colors" />
+                <input 
+                  type="password" 
+                  value={accessCode}
+                  onChange={(e) => setAccessCode(e.target.value)}
+                  placeholder="ENTER ACCESS CODE" 
+                  className={`w-full bg-slate-950 border ${authError ? 'border-rose-500 animate-pulse' : 'border-slate-800'} focus:border-indigo-500 rounded-xl py-4 pl-12 pr-4 text-white text-sm font-bold tracking-widest outline-none transition-all`}
+                />
+              </div>
+              <button type="submit" className="w-full bg-indigo-600 hover:bg-indigo-500 text-white font-black text-xs uppercase tracking-[0.2em] py-4 rounded-xl shadow-lg active:scale-95 transition-all">Authenticate Request</button>
+            </form>
+            <div className="pt-4 flex items-center justify-center gap-2 text-slate-600">
+               <Lock size={12} />
+               <span className="text-[9px] font-black uppercase tracking-widest text-slate-700">Protected Strategy Session</span>
+            </div>
+          </div>
+          <p className="text-center mt-8 text-[10px] text-slate-800 font-bold uppercase tracking-widest opacity-50">Proprietary Assets $|$ Restricted Disclosure</p>
+        </div>
+      </div>
+    );
+  }
+
+  const SidebarItem = ({ id, label, icon: Icon }) => (
+    <button
+      onClick={() => setActiveTab(id)}
+      className={`w-full flex items-center gap-4 px-5 py-3 rounded-lg transition-all duration-300 ${
+        activeTab === id 
+          ? 'bg-slate-900 text-white font-bold shadow-lg translate-x-1' 
+          : 'text-slate-400 hover:bg-slate-50 hover:text-slate-700'
+      }`}
+    >
+      <Icon size={18} />
+      <span className="text-[11px] font-bold uppercase tracking-widest leading-none">{label}</span>
+    </button>
+  );
+
+  return (
+    <div className="min-h-screen bg-slate-50 flex text-slate-900 font-sans antialiased overflow-hidden">
+      <Modal isOpen={!!selectedTech} onClose={() => setSelectedTech(null)} data={TECH_SPECS[selectedTech]} />
+
+      <aside className="w-64 bg-white border-r border-slate-200 p-6 flex flex-col h-screen z-20">
+        <div className="flex items-center gap-3 mb-12 px-2">
+          <div className="w-10 h-10 bg-indigo-600 rounded-xl flex items-center justify-center text-white shadow-lg"><Target size={20} /></div>
+          <h1 className="text-base font-bold tracking-tighter text-slate-900 uppercase">Tarsus.Executive</h1>
+        </div>
+        <nav className="space-y-3 flex-1">
+          <SidebarItem id="overview" label="Focus" icon={Layers} />
+          <SidebarItem id="financials" label="Financials" icon={DollarSign} />
+          <SidebarItem id="clinical" label="Clinical" icon={Microscope} />
+          <SidebarItem id="intelligence" label="Intelligence" icon={BrainCircuit} />
+          <SidebarItem id="defensive" label="Defensive" icon={Shield} />
+          <SidebarItem id="roadmap" label="Roadmap" icon={Target} />
+        </nav>
+        <button onClick={() => setIsAuthorized(false)} className="mt-auto text-[10px] font-bold text-slate-400 uppercase hover:text-rose-500 transition-colors flex items-center gap-2 px-2"><LogOut size={12}/> Logout Session</button>
+      </aside>
+
+      <main className="flex-1 overflow-y-auto h-screen">
+        <header className="bg-white border-b border-slate-200 px-10 py-5 flex justify-between items-center sticky top-0 z-30 shadow-sm">
+          <h1 className="text-sm font-bold text-slate-900 uppercase tracking-widest underline decoration-indigo-500 decoration-2 underline-offset-4">Tarsus Strategy Canvas: Q2 2026</h1>
+          <Badge color="emerald">$700M 2026 Target</Badge>
+        </header>
+
+        <div className="p-10 max-w-7xl mx-auto space-y-10 pb-32">
+          
+          <div className="grid grid-cols-4 gap-6">
+             {[
+               { label: 'Network Reach', value: '20K+ Active Prescribers', icon: Users },
+               { label: '2026 Projection', value: '$700.0M Net Sales Revenue', icon: TrendingUp },
+               { label: 'Intellectual Property', value: '2038 Technical Floor', icon: Shield },
+               { label: 'Detection Opportunity', value: '42% Market Capture Potential', icon: Activity }
+             ].map((kpi, i) => (
+               <Card key={i} className="p-5 border-l-4 border-l-slate-200">
+                  <div className="flex items-center gap-4">
+                     <div className="p-1.5 bg-slate-50 rounded-lg text-slate-400"><kpi.icon size={16} /></div>
+                     <div>
+                        <p className="text-[10px] font-bold text-slate-400 uppercase tracking-widest">{kpi.label}</p>
+                        <p className="text-sm font-bold text-slate-900">{kpi.value}</p>
+                     </div>
+                  </div>
+               </Card>
+             ))}
+          </div>
+
+          {activeTab === 'overview' && (
+            <div className="animate-in fade-in slide-in-from-bottom-2 duration-700 space-y-10">
+              <Card className="p-10 bg-white border-l-[10px] border-indigo-700 shadow-sm flex flex-col justify-center">
+                <Badge color="indigo" className="mb-4 w-fit">Strategic Core</Badge>
+                <h3 className="text-3xl font-bold tracking-tight italic mb-8">Success is now about closing the leakage points where visible disease detection is lost.</h3>
+                <div className="grid grid-cols-2 gap-6">
+                  <div className="p-6 bg-slate-50 rounded-2xl border border-slate-100">
+                    <p className="text-[10px] font-black text-indigo-700 uppercase mb-2">Capture XDEMVY Leakage</p>
+                    <p className="text-sm font-medium text-slate-600 leading-relaxed">Intelligence confirms 58% undiagnosed rate. Shifting focus from acquisition to clinical habituation via universal screening for all patients over 40.</p>
+                  </div>
+                  <div className="p-6 bg-slate-50 rounded-2xl border border-slate-100">
+                    <p className="text-[10px] font-black text-indigo-700 uppercase mb-2">Market Pre-Wiring</p>
+                    <p className="text-sm font-medium text-slate-600 leading-relaxed">Identifying the eyelid reservoir as the causal marker for facial Rosacea to pre-wire referral funnels for the upcoming pipeline indications.</p>
+                  </div>
+                </div>
+              </Card>
+              <div className="bg-slate-900 rounded-3xl p-10 grid grid-cols-4 gap-12 text-white shadow-2xl relative overflow-hidden">
+                {CONVERSION_FUNNEL.map((f, i) => (
+                  <div key={i} className="flex flex-col h-full z-10">
+                    <div className="flex justify-between items-end mb-3"><span className="text-[9px] font-black uppercase text-slate-500">{f.step}</span><span className="text-xl font-black">{f.actual}</span></div>
+                    <div className="h-1.5 w-full bg-slate-800 rounded-full overflow-hidden mb-6">
+                      <div className="h-full bg-indigo-500 rounded-full shadow-[0_0_15px_rgba(99,102,241,0.5)]" style={{ width: `${f.value}%` }}></div>
+                    </div>
+                    {f.proposal && (
+                      <div onClick={() => setSelectedTech(f.drillKey)} className="mt-auto p-4 bg-indigo-600/10 border border-indigo-500/20 rounded-xl hover:bg-indigo-600/20 cursor-pointer transition-all group">
+                        <div className="flex items-center gap-2 mb-2 font-black text-indigo-300 text-[9px] uppercase tracking-widest group-hover:text-white transition-colors"><f.icon size={12} /> {f.proposal}</div>
+                        <p className="text-[10px] text-slate-400 leading-relaxed italic">{f.desc}</p>
+                      </div>
+                    )}
+                    {!f.proposal && i === 3 && (
+                        <div className="mt-auto p-4 bg-emerald-500/5 border border-emerald-500/20 rounded-xl">
+                            <div className="flex items-center gap-2 mb-2 font-black text-emerald-400 text-[9px] uppercase tracking-widest"><CheckCircle size={12} /> Revenue Floor</div>
+                            <p className="text-[10px] text-emerald-400/60 leading-relaxed italic">Realized Captured Sales Target Floor.</p>
+                        </div>
+                    )}
+                  </div>
+                ))}
+                <Activity size={400} className="absolute -bottom-20 -right-20 text-indigo-500/5 rotate-12 pointer-events-none" />
+              </div>
+            </div>
+          )}
+
+          {activeTab === 'financials' && (
+            <div className="animate-in slide-in-from-right-4 duration-700 space-y-10">
+              <Card className="p-10 shadow-sm flex flex-col h-[360px] w-full">
+                <h3 className="text-base font-bold text-slate-900 uppercase tracking-tighter mb-8">Financial Breakout ($M)</h3>
+                <div className="flex-1 min-h-0">
+                  <ResponsiveContainer width="100%" height="100%">
+                    <ComposedChart data={FINANCIAL_DATA}>
+                      <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#f1f5f9" />
+                      <XAxis dataKey="year" axisLine={false} tickLine={false} tick={{fill: '#94a3b8', fontSize: 11, fontWeight: 700}} dy={12} />
+                      <YAxis axisLine={false} tickLine={false} tick={{fill: '#94a3b8', fontSize: 11, fontWeight: 700}} />
+                      <Tooltip contentStyle={{ borderRadius: '12px', border: 'none', boxShadow: '0 10px 20px rgba(0,0,0,0.05)' }} />
+                      <Bar dataKey="sales" fill="#4338ca" radius={[8, 8, 0, 0]} barSize={50} />
+                      <Line type="monotone" dataKey="opEx" stroke="#cbd5e1" strokeWidth={3} dot={{r: 4, fill: '#94a3b8'}} />
+                    </ComposedChart>
+                  </ResponsiveContainer>
+                </div>
+              </Card>
+              <div className="grid grid-cols-2 gap-8">
+                <div className="bg-orange-50 p-8 rounded-3xl border border-orange-100 flex flex-col justify-between h-[300px]">
+                  <div className="flex justify-between items-center"><span className="text-[10px] font-black text-orange-700 uppercase tracking-widest flex items-center gap-2"><UserCheck size={16}/> Adoption Depth % Timeline</span><span className="text-3xl font-black text-orange-600">62%</span></div>
+                  <div className="h-32 w-full"><ResponsiveContainer width="100%" height="100%"><AreaChart data={ADOPTION_TREND_DATA}><XAxis dataKey="year" hide/><YAxis hide domain={[0, 100]}/><Area type="monotone" dataKey="depth" stroke="#fb923c" fill="#fb923c" fillOpacity={0.2} strokeWidth={4} /></AreaChart></ResponsiveContainer></div>
+                  <p className="text-[10px] text-orange-800 font-medium border-t border-orange-200 pt-4 leading-relaxed italic">{ADOPTION_METRIC.logic}</p>
+                </div>
+                <Card className="p-8 bg-slate-900 text-white flex flex-col items-center justify-center border-0 h-[300px]">
+                  <div className="h-40 w-full mb-4"><ResponsiveContainer width="100%" height="100%"><PieChart><Pie data={PAYER_MIX_DATA} innerRadius={55} outerRadius={75} dataKey="value" stroke="none" paddingAngle={5}>{PAYER_MIX_DATA.map((e, i) => <Cell key={i} fill={e.color} />)}</Pie></PieChart></ResponsiveContainer></div>
+                  <div className="grid grid-cols-2 gap-x-8 gap-y-1 w-full text-[9px] font-bold uppercase tracking-widest text-slate-400">{PAYER_MIX_DATA.map((p, idx) => <div key={idx} className="flex items-center gap-2"><div className="w-2 h-2 rounded-full" style={{backgroundColor: p.color}}></div>{p.name}: <span className="text-white">{p.value}%</span></div>)}</div>
+                </Card>
+              </div>
+            </div>
+          )}
+
+          {activeTab === 'clinical' && (
+            <div className="animate-in fade-in duration-500 space-y-10">
+               <div className="grid grid-cols-3 gap-8 items-stretch">
+                  <Card className="p-8 border-l-[14px] border-emerald-500 flex flex-col justify-between">
+                    <div className="mb-6 text-emerald-600 flex items-center gap-3"><Activity size={22} /><h3 className="text-[11px] font-bold uppercase tracking-widest">The Titan Weapon</h3></div>
+                    <p className="text-sm text-slate-600 font-medium mb-8 leading-relaxed">"Mechanical wipes fail to clear mites 60% of the time. Persistence at the follicular base requires pharmacological kill."</p>
+                    <div className="space-y-3 mb-8 text-[10px] font-bold uppercase text-slate-400">
+                       <div className="flex justify-between items-center"><span>Mechanical failure</span><span className="text-rose-600 text-lg">60%</span></div>
+                       <div className="flex justify-between items-center"><span>Oil failure</span><span className="text-rose-600 text-lg">52%</span></div>
+                    </div>
+                    <button onClick={() => setSelectedTech('titan')} className="w-full py-3 bg-emerald-600 text-white rounded-lg text-[10px] font-bold uppercase shadow-sm hover:bg-emerald-700 active:scale-95 transition-all">Review Clinical Dataset</button>
+                  </Card>
+                  <Card className="col-span-2 p-10 bg-slate-900 text-white border-0 shadow-xl relative overflow-hidden flex flex-col justify-center">
+                    <Badge color="indigo" className="mb-6 w-fit">Molecular Persistence Moat</Badge>
+                    <h3 className="text-2xl font-bold tracking-tighter mb-6 underline decoration-indigo-500 decoration-2 underline-offset-8">Engineering LogP: 5.3</h3>
+                    <p className="text-sm text-slate-400 font-medium leading-relaxed max-w-md italic">Isoxazoline specifically engineered for meibomian sequestration. Persistence ensures 6-week persistent kill where parasites reside, rendering rituals obsolete.</p>
+                    <Cpu size={220} className="absolute -bottom-12 -right-12 opacity-[0.05]" />
+                  </Card>
+               </div>
+               <div className="grid grid-cols-3 gap-6">
+                   <Card onClick={() => setSelectedTech('surgical')} className="p-6 border-t-4 border-indigo-600 flex flex-col justify-between min-h-[160px]">
+                      <div><h4 className="font-black uppercase text-[11px] mb-2 text-indigo-700">Surgical Mandate</h4><p className="text-xs text-slate-500 leading-relaxed font-medium">Outcome Insurance: Positioning LID-PREP as mandatory refractive preparation for premium IOL procedures.</p></div>
+                      <div className="text-[9px] font-black uppercase text-indigo-600 flex items-center gap-1">Review Protocol <ArrowUpRight size={12}/></div>
+                   </Card>
+                   <Card onClick={() => setSelectedTech('ai')} className="p-6 border-t-4 border-indigo-600 flex flex-col justify-between min-h-[160px]">
+                      <div><h4 className="font-black uppercase text-[11px] mb-2 text-indigo-700">Hardware Gateway</h4><p className="text-xs text-slate-500 leading-relaxed font-medium">Native EMR/Slit-lamp plugins with Zeiss/Alcon to identify reservoirs at scale with zero chair-time impact.</p></div>
+                      <div className="text-[9px] font-black uppercase text-indigo-600 flex items-center gap-1">Review AI Roadmap <ArrowUpRight size={12}/></div>
+                   </Card>
+                   <Card onClick={() => setSelectedTech('mgd')} className="p-6 border-t-4 border-indigo-600 flex flex-col justify-between min-h-[160px]">
+                      <div><h4 className="font-black uppercase text-[11px] mb-2 text-indigo-700">Glandular Overlap</h4><p className="text-xs text-slate-500 leading-relaxed font-medium">Biology of adjacency: Blocked meibomian glands require vector clearance before dry eye management can occur.</p></div>
+                      <div className="text-[9px] font-black uppercase text-indigo-600 flex items-center gap-1">Review Adjacency <ArrowUpRight size={12}/></div>
+                   </Card>
+               </div>
+            </div>
+          )}
+
+          {activeTab === 'intelligence' && (
+            <div className="grid grid-cols-2 gap-8 animate-in fade-in duration-700">
+               <Card className="p-8">
+                  <h3 className="text-[11px] font-black text-slate-900 uppercase tracking-widest mb-8 flex items-center gap-3"><Search size={18} className="text-indigo-600"/> Strategic Qualitative Agenda</h3>
+                  <div className="overflow-x-auto"><table className="w-full text-left"><thead><tr className="border-b border-slate-100"><th className="pb-3 text-[9px] font-black text-slate-400 uppercase tracking-widest">Research Stream</th><th className="pb-3 text-[9px] font-black text-slate-400 uppercase text-right tracking-widest">Commercial use</th></tr></thead><tbody className="divide-y divide-slate-50 text-[11px]">{RESEARCH_AGENDA.map((r, i) => (<tr key={i} onClick={() => setSelectedTech(r.id)} className="group cursor-pointer hover:bg-indigo-50/50 transition-colors"><td className="py-4 font-bold text-slate-900 uppercase tracking-tight flex items-center gap-2"><ChevronRight size={12} className="text-indigo-200 group-hover:text-indigo-600" />{r.area}</td><td className="py-4 text-right"><span className="px-2 py-0.5 bg-slate-100 text-slate-600 rounded-full text-[8px] font-bold uppercase">{r.use}</span></td></tr>))}</tbody></table></div>
+               </Card>
+               <Card className="p-8 bg-slate-900 text-white flex flex-col justify-center border-0 relative overflow-hidden">
+                  <BrainCircuit size={100} className="absolute top-4 right-4 text-indigo-400 opacity-20"/>
+                  <h3 className="text-[11px] font-bold uppercase tracking-widest mb-8 text-indigo-400">Monitoring Matrix</h3>
+                  <div className="space-y-4">{[{ s: 'The Hygiene Barrier', i: 'Ritual Displacement', id: 'intel_ecp_qual' },{ s: 'Senior Abandonment', i: 'Adherence Safety Net', id: 'intel_pt_journey' },{ s: 'Depth Alpha Tipping Point', i: 'Field Intensity Shift', id: 'intel_ecp_quant' },{ s: 'Kill vs Hygiene Message', i: 'Marketing Efficiency', id: 'intel_msg_test' }].map((m, idx) => (
+                      <div key={idx} onClick={() => setSelectedTech(m.id)} className="p-4 bg-slate-800 rounded-lg border border-slate-700 flex justify-between items-center group hover:border-indigo-500 cursor-pointer transition-all active:scale-95"><div className="flex items-center gap-3"><ChevronRight size={14} className="text-slate-600 group-hover:text-indigo-400" /><span className="text-[11px] font-bold text-slate-300 uppercase tracking-wider">{m.s}</span></div><span className="px-2 py-0.5 bg-slate-700 text-slate-400 rounded-full text-[8px] font-bold uppercase">{m.i}</span></div>
+                  ))}</div>
+               </Card>
+            </div>
+          )}
+
+          {activeTab === 'defensive' && (
+            <div className="space-y-8 animate-in fade-in duration-500">
+                <div className="grid grid-cols-3 gap-6">
+                   <Card onClick={() => setSelectedTech('regulatory_risk')} className="p-6 border-t-4 border-rose-600 flex flex-col justify-between min-h-[180px]">
+                      <div><div className="mb-4 text-rose-600 flex items-center gap-2"><Gavel size={20} /><h3 className="text-[10px] font-black uppercase tracking-widest text-slate-900">July 2027 Window</h3></div><p className="text-xs text-slate-500 leading-relaxed font-medium italic">Defending against federal database challenges to maintain the automatic 30-month generic stay.</p></div>
+                      <div className="text-[9px] font-black text-rose-600 uppercase tracking-widest flex items-center gap-2">Review Regulatory Spec <ArrowUpRight size={10}/></div>
+                   </Card>
+                   <Card onClick={() => setSelectedTech('supply_risk')} className="p-6 border-t-4 border-indigo-600 flex flex-col justify-between min-h-[180px]">
+                      <div><div className="mb-4 text-indigo-600 flex items-center gap-2"><Warehouse size={20} /><h3 className="text-[10px] font-black uppercase tracking-widest text-slate-900">Manufacturing Bridge</h3></div><p className="text-xs text-slate-500 leading-relaxed font-medium italic">Recommended 9-month reserve to bridge tech-transfer to Western CDMOs should APAC supply lines fail.</p></div>
+                      <div className="text-[9px] font-black text-indigo-600 uppercase tracking-widest flex items-center gap-2">Review Strategic Runway <ArrowUpRight size={10}/></div>
+                   </Card>
+                   <Card onClick={() => setSelectedTech('category_masking')} className="p-6 border-t-4 border-amber-600 flex flex-col justify-between min-h-[180px]">
+                      <div><div className="mb-4 text-amber-600 flex items-center gap-2"><ZapOff size={20} /><h3 className="text-[10px] font-black uppercase tracking-widest text-slate-900">Category Masking</h3></div><p className="text-xs text-slate-500 leading-relaxed font-medium italic">Risk of symptomatic lubricants 'cooling' the diagnostic trail and overlooking parasitic vectors.</p></div>
+                      <div className="text-[9px] font-black text-amber-600 uppercase tracking-widest flex items-center gap-2">Review Masking Spec <ArrowUpRight size={10}/></div>
+                   </Card>
+                </div>
+                <div className="grid grid-cols-2 gap-8">
+                  <Card onClick={() => setSelectedTech('threat_cream')} className="p-10 border-t-[10px] border-rose-900 bg-white relative group overflow-hidden shadow-md">
+                      <div className="flex items-center gap-4 mb-8 relative z-10">
+                        <div className="p-3 bg-rose-50 text-rose-900 rounded-xl"><Skull size={24} /></div>
+                        <div><span className="px-2 py-0.5 bg-rose-100 text-rose-700 text-[8px] font-black uppercase rounded-full">High Impact Threat</span><h3 className="text-xl font-bold text-slate-900 uppercase tracking-tighter mt-1">Topical BD Creams</h3></div>
+                      </div>
+                      <p className="text-sm text-slate-600 font-medium leading-relaxed italic mb-6">Winning the molecular battle: High-lipophilicity LogP 5.3 enables sequestration within the gland vs surface washout competitors.</p>
+                      <div className="flex items-center gap-3 uppercase text-[10px] font-black text-rose-900 group-hover:underline">Review Threat Analysis <ArrowUpRight size={16}/></div>
+                      <Scale size={200} className="absolute -bottom-10 -right-10 opacity-[0.03] rotate-12" />
+                  </Card>
+                  <Card onClick={() => setSelectedTech('threat_glaukos')} className="p-10 border-t-[10px] border-indigo-900 bg-white relative group overflow-hidden shadow-md">
+                      <div className="flex items-center gap-4 mb-8 relative z-10">
+                        <div className="p-3 bg-indigo-50 text-indigo-900 rounded-xl"><Skull size={24} /></div>
+                        <div><span className="px-2 py-0.5 bg-indigo-100 text-indigo-700 text-[8px] font-black uppercase rounded-full">High Impact Threat</span><h3 className="text-xl font-bold text-slate-900 uppercase tracking-tighter mt-1">Glaukos (Episys)</h3></div>
+                      </div>
+                      <p className="text-sm text-slate-600 font-medium leading-relaxed italic mb-6">Procedural symptom suppression vs pharmacological kill. Dominating the battle for the durable maintenance lifecycle.</p>
+                      <div className="flex items-center gap-3 uppercase text-[10px] font-black text-indigo-900 group-hover:underline">Review Threat Analysis <ArrowUpRight size={16}/></div>
+                  </Card>
+                </div>
+            </div>
+          )}
+
+          {activeTab === 'roadmap' && (
+            <div className="space-y-12 animate-in slide-in-from-bottom-4 duration-700">
+                <div className="relative pl-12 border-l-4 border-emerald-500 bg-emerald-50 p-10 rounded-3xl overflow-hidden shadow-sm">
+                    <Bug size={200} className="absolute top-0 right-0 p-8 opacity-5" />
+                    <div className="absolute -left-[14px] top-10 w-6 h-6 bg-emerald-500 rounded-full border-4 border-white shadow-sm"></div>
+                    <div className="flex justify-between items-start mb-10 relative z-10">
+                        <div><span className="px-2 py-0.5 bg-emerald-100 text-emerald-700 text-[8px] font-black uppercase rounded-full">Acceleration Matrix</span><h3 className="text-3xl font-black text-slate-900 uppercase tracking-tighter mt-2">TP-05 Lyme Matrix</h3></div>
+                        <div className="text-right text-slate-400 font-bold uppercase tracking-widest text-[10px]">Horizon: 2028E - 2030E</div>
+                    </div>
+                    <div className="grid grid-cols-5 gap-4 relative z-10">
+                        {[
+                            { id: 'tp05_vector', title: 'Vector Auth', desc: 'Real-time Risk Mapping', icon: Radar },
+                            { id: 'tp05_shield', title: 'Familial Shield', desc: 'Internal Forcefield DTC', icon: ShieldCheck },
+                            { id: 'tp05_b2b', title: 'B2B Integration', desc: 'Occupational PPE Contracts', icon: Construction },
+                            { id: 'tp05_endemic', title: 'Endemic Scaling', icon: MapPin, desc: 'High-Growth Corridors' },
+                            { id: 'tp05_logistics', title: 'Logistics Pivot', icon: Warehouse, desc: 'Decoupled supply hubs' }
+                        ].map((s, idx) => (
+                            <div key={idx} onClick={() => setSelectedTech(s.id)} className="bg-white/80 backdrop-blur-sm p-5 rounded-2xl border border-emerald-100 shadow-sm hover:shadow-md cursor-pointer transition-all active:scale-95 group">
+                                <div className="w-8 h-8 bg-emerald-600 rounded-lg flex items-center justify-center text-white mb-4 group-hover:bg-indigo-600 transition-colors"><s.icon size={16} /></div>
+                                <p className="text-[11px] font-black uppercase text-slate-900 leading-tight mb-1">{s.title}</p>
+                                <p className="text-[9px] text-slate-500 font-medium leading-tight">{s.desc}</p>
+                            </div>
+                        ))}
+                    </div>
+                </div>
+                <div className="grid grid-cols-2 gap-8">
+                    <Card onClick={() => setSelectedTech('roadmap_2026')} className="p-8">
+                       <div className="flex items-center gap-3 mb-6"><Rocket size={20} className="text-indigo-600"/><h4 className="text-sm font-black uppercase tracking-widest">Phase 2026: Habituation</h4></div>
+                       <div className="space-y-3">{['Hit $700M Net Revenue Target', 'Launch Surgical Prep Mandate', 'Trigger $15M China Milestone Capital'].map((it, i) => <div key={i} className="flex items-center gap-3 text-xs font-bold text-slate-600 bg-slate-50 p-3 rounded-xl border border-slate-100"><CheckCircle size={14} className="text-emerald-500 shrink-0"/>{it}</div>)}</div>
+                    </Card>
+                    <Card onClick={() => setSelectedTech('roadmap_2027')} className="p-8">
+                       <div className="flex items-center gap-3 mb-6"><Cpu size={20} className="text-indigo-600"/><h4 className="text-sm font-black uppercase tracking-widest">Phase 2027: Inflection</h4></div>
+                       <div className="space-y-3">{['Native Hardware AI Hub Launch', 'Rosacea referral pre-wiring', 'NCE-1 Regulatory Window Defense'].map((it, i) => <div key={i} className="flex items-center gap-3 text-xs font-bold text-slate-600 bg-slate-50 p-3 rounded-xl border border-slate-100"><CheckCircle size={14} className="text-emerald-500 shrink-0"/>{it}</div>)}</div>
+                    </Card>
+                </div>
+            </div>
+          )}
+        </div>
+      </main>
+
+      {selectedTech && (
+          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm animate-in fade-in duration-300">
+              <div className="bg-white rounded-3xl max-w-xl w-full p-8 shadow-2xl space-y-6 border border-slate-200">
+                  <div className="flex justify-between items-center border-b border-slate-100 pb-4">
+                      <div><p className="text-[9px] font-black text-indigo-600 uppercase tracking-widest">{TECH_SPECS[selectedTech].version}</p><h4 className="text-xl font-black uppercase tracking-tighter">{TECH_SPECS[selectedTech].title}</h4></div>
+                      <button onClick={() => setSelectedTech(null)} className="p-2 hover:bg-slate-100 rounded-full transition-colors"><X size={20}/></button>
+                  </div>
+                  <div className="grid grid-cols-2 gap-4">
+                      {TECH_SPECS[selectedTech].details.map((d, i) => (
+                          <div key={i} className="p-4 bg-slate-50 rounded-xl"><p className="text-[9px] font-bold text-slate-400 uppercase mb-1">{d.label}</p><p className="text-sm font-bold">{d.value}</p></div>
+                      ))}
+                  </div>
+                  <div className="p-6 bg-indigo-50 rounded-2xl border border-indigo-100 shadow-inner">
+                      <p className="text-sm font-medium text-slate-700 leading-relaxed italic">{TECH_SPECS[selectedTech].logic}</p>
+                  </div>
+                  <button onClick={() => setSelectedTech(null)} className="w-full py-4 bg-slate-900 text-white rounded-xl font-black text-xs uppercase tracking-widest shadow-xl active:scale-95 transition-all">Dismiss Strategic Analysis</button>
+              </div>
+          </div>
+      )}
+    </div>
+  );
 };
 
-function navTo(id) {
-    document.querySelectorAll('.content-view').forEach(v => v.classList.add('hidden'));
-    document.getElementById('sec-' + id).classList.remove('hidden');
-    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('tab-active'));
-    document.getElementById('btn-' + id).classList.add('tab-active');
-}
-
-function showPipe(id) {
-    const data = pipelineData[id];
-    document.getElementById('pipe-title').innerText = data.title;
-    document.getElementById('pipe-desc').innerText = data.desc;
-}
-
-window.onload = () => {
-    // Market Chart
-    new Chart(document.getElementById('chartBasics').getContext('2d'), {
-        type: 'doughnut',
-        data: {
-            labels: ['Untreated / Miscat.', 'Lid Hygiene (OTC)', 'XDEMVY (Rx)'],
-            datasets: [{ data: [75, 23, 2], backgroundColor: ['#f5f5f4', '#d97706', '#0f766e'], borderWidth: 0 }]
-        },
-        options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'bottom' }, tooltip: tooltipConfig } }
-    });
-
-    // Threats Radar
-    new Chart(document.getElementById('chartThreats').getContext('2d'), {
-        type: 'radar',
-        data: {
-            labels: ['Efficacy', 'Safety', 'Convenience', 'Access', 'Awareness'],
-            datasets: [{
-                label: 'XDEMVY', data: [95, 90, 80, 55, 60], borderColor: '#0f766e', backgroundColor: 'rgba(15, 118, 110, 0.1)'
-            },{
-                label: 'Standard (OTC)', data: [20, 95, 50, 95, 40], borderColor: '#d97706', backgroundColor: 'rgba(217, 119, 6, 0.1)'
-            }]
-        },
-        options: { responsive: true, maintainAspectRatio: false, plugins: { tooltip: tooltipConfig } }
-    });
-
-    // Growth Bar
-    new Chart(document.getElementById('chartNearTerm').getContext('2d'), {
-        type: 'bar',
-        data: {
-            labels: ['Launch', 'Today', '+6 Months', '+12 Months'],
-            datasets: [{ label: 'Commercial Access %', data: [15, 65, 80, 85], backgroundColor: '#0f766e' },
-                       { label: 'Medicare Part D %', data: [0, 20, 55, 75], backgroundColor: '#d97706' }]
-        },
-        options: { responsive: true, maintainAspectRatio: false, scales: { y: { max: 100 } }, plugins: { tooltip: tooltipConfig } }
-    });
-};
-</script>
-</body>
-</html>
+export default App;
